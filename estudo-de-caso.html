@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estouro na Estrutura</title>
+<meta name="description" content="Estudo de caso fictício: como o controle orçado x realizado detectou e corrigiu um estouro de custo na estrutura de concreto de um sobrado em Curitiba.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a href="index.html">← Portfólio</a><a href="dashboard.html">Dashboard</a></nav>
+<span class="tag">Estudo de caso · obra fictícia</span>
+<h1>Estouro de custo na estrutura: detectado no 2º mês, corrigido no 4º</h1>
+<p class="lead">Sobrado residencial de 150 m² em Curitiba, orçamento de R$ 503,8 mil e 10 meses de obra. O controle mensal de valor agregado mostrou o problema cedo, quando ainda dava para agir.</p>
+
+<div class="stats">
+<div class="stat"><b class="ko">0,92</b><span>IDC no pior momento (fev/27): para cada R$ 1,00 de serviço, R$ 1,09 gasto</span></div>
+<div class="stat"><b class="ok">0,95</b><span>IDC após as ações (mai/27)</span></div>
+<div class="stat"><b>R$ 16 mil</b><span>a menos no custo final previsto (de R$ 549 mil para R$ 533 mil)</span></div>
+</div>
+
+<h2>1. O sinal</h2>
+<p>Na medição de jan/27, a obra estava exatamente no prazo (IDP 1,00), mas o índice de desempenho de custo caiu para 0,94. Abrindo por etapa, a supraestrutura concentrava o desvio: R$ 26,8 mil gastos para R$ 23,1 mil de serviço executado (16% acima). A infraestrutura, concluída no mesmo período, já tinha fechado 6% acima.</p>
+
+<h2>2. As causas</h2>
+<p>Cruzando notas fiscais com o orçamento e com o diário de obra, apareceram duas causas que somavam a maior parte do desvio:</p>
+<ul>
+<li><b>Preço do aço CA-50.</b> O orçamento usava o preço de referência, mas as compras saíam em lotes pequenos, de um único fornecedor e acima da referência. Na curva ABC, as vigas, pilares e baldrame em concreto armado estão entre os 5 itens mais caros da obra, então qualquer diferença de preço pesa.</li>
+<li><b>Perda de concreto.</b> O volume pago nas notas de concreto usinado estava cerca de 8% acima do volume de projeto, por sobra nos caminhões e vazamento em fôrmas reaproveitadas.</li>
+</ul>
+
+<h2>3. As ações (a partir de mar/27)</h2>
+<ul>
+<li>Cotação com três fornecedores e compra programada de todo o aço restante da estrutura, em vez de compras por pavimento.</li>
+<li>Conferência de cada concretagem: volume pedido x volume de projeto x volume da nota, com registro numa planilha de perdas.</li>
+<li>Revisão e vedação das fôrmas antes de cada concretagem e ajuste do pedido do último caminhão.</li>
+<li>Indicador de perda de concreto incluído na reunião semanal da obra.</li>
+</ul>
+
+<h2>4. O resultado</h2>
+<table>
+<tr><th>Mês</th><th class="num">IDC acumulado</th><th class="num">Custo final previsto</th><th>Comentário</th></tr>
+<tr><td>jan/27</td><td class="num ko">0,94</td><td class="num">R$ 537 mil</td><td>sinal de alerta</td></tr>
+<tr><td>fev/27</td><td class="num ko">0,92</td><td class="num">R$ 549 mil</td><td>pior ponto; causas identificadas</td></tr>
+<tr><td>mar/27</td><td class="num">0,93</td><td class="num">R$ 543 mil</td><td>supraestrutura cai de 16% para 5% acima</td></tr>
+<tr><td>mai/27</td><td class="num ok">0,95</td><td class="num">R$ 533 mil</td><td>tendência de recuperação</td></tr>
+</table>
+<p>O sobrecusto já realizado não volta, mas o ritmo de perda caiu e a projeção do custo final melhorou em R$ 16 mil. Em mai/27, o novo ponto de atenção passou a ser o prazo: a alvenaria começou com atraso e empurrou cobertura e instalações (IDP 0,91). O próximo passo seria replanejar essas frentes, com equipe extra de instalações e compra antecipada de esquadrias.</p>
+
+<h2>Como foi feito</h2>
+<p>Orçamento e curva ABC em Excel, cronograma físico-financeiro com curva S como linha de base, e medições mensais por etapa (físico executado e custo real) analisadas com valor agregado no <a href="dashboard.html">dashboard</a>.</p>
+<div class="links"><a class="btn primary" href="dashboard.html">Abrir o dashboard</a><a class="btn" href="index.html#trabalhos">Ver os outros trabalhos</a></div>
+
+<p class="note">Projeto, números, causas e ações são fictícios, criados para demonstrar o método. Eles se inspiram em problemas comuns de obra e não em dados de nenhuma empresa.</p>
+</div>
+</body>
+</html>
