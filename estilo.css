@@ -102,7 +102,7 @@ footer.rodape .wrap{padding:28px 16px;display:flex;flex-wrap:wrap;justify-conten
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-34px;position:relative}
 @media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
 .kpi{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-.kpi b{display:block;font:700 26px/1.1 var(--fd)}
+.kpi b{display:block;font:700 clamp(19px,5vw,26px)/1.15 var(--fd)}
 .kpi span{font-size:13px;color:var(--ink2)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:760px){.duo{grid-template-columns:1fr}}
