@@ -6,6 +6,7 @@
 <title>Demo Diário de Obra</title>
 <meta name="description" content="Demonstração do Diário de Obra no celular, com dados fictícios: presença, frentes, ocorrências, materiais, assinatura e PDF A4.">
 <link rel="stylesheet" href="../../estilo.css">
+<script src="../../tema.js"></script>
 <style>
 body{background:var(--page)}
 .app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--page)}
@@ -54,7 +55,7 @@ label.f{display:block;font:600 12.5px var(--fb);margin:8px 0 3px}
 input.f,select.f,textarea.f{width:100%;font:14.5px var(--fb);padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
 .ins{margin-top:10px;width:100%;font:700 14px var(--fb);padding:10px;border-radius:10px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
 :root[data-theme="dark"] .ins{color:var(--ink);border-color:var(--ink3)}
-.go{width:100%;font:700 15px var(--fb);padding:13px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
+.go{width:100%;font:700 15px var(--fb);padding:13px;border:0;border-radius:12px;background:var(--btn-bg);color:var(--btn-ink);cursor:pointer}
 .alertac{border:1px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:13.5px}
 .it{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:7px 0;border-top:1px solid var(--line)}
 .it:first-of-type{border-top:0}
