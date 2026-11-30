@@ -1,10 +1,15 @@
-# Portfólio · Planejamento e controle de obras
+# Portfólio · Dennis R. F.
 
-Versão 1.0 (nov/2026). Site estático publicado em https://drogerzf.github.io/portfolio/
+Versão 2.0 (nov/2026). Site estático publicado em https://drogerzf.github.io/portfolio/
 
-- `index.html`: página inicial
-- `dashboard.html`: dashboard orçado x realizado (valor agregado)
-- `estudo-de-caso.html`: estudo de caso de desvio de custo
-- `arquivos/`: orçamento + curva ABC, cronograma físico-financeiro e base CSV
+Duas vitrines na página inicial:
 
-Todos os projetos e números são fictícios, criados para demonstrar métodos de trabalho.
+- **Construção**: `dashboard.html`, `estudo-de-caso.html`, `orcamento.html`, `cronograma.html`
+- **Soluções** (página, guia em PDF e demonstração de cada uma):
+  - `diario-de-obra.html` · `demos/diario-de-obra/`
+  - `controle-de-km.html` · `demos/controle-de-km/`
+  - `gestao-de-vagas.html` · `demos/gestao-de-vagas/`
+  - `speedgym.html` · `demos/speedgym/` (imagens: Free Exercise DB, domínio público)
+- `arquivos/`: planilhas, bases CSV e guias de uso em PDF
+
+As demonstrações usam dados fictícios e não salvam nada em servidor.

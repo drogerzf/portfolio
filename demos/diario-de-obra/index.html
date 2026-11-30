@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Diário de Obra</title>
+<meta name="description" content="Demonstração do Diário de Obra no celular, com dados fictícios: presença, frentes, ocorrências, materiais, assinatura e PDF A4.">
+<link rel="stylesheet" href="../../estilo.css">
+<style>
+body{background:var(--page)}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--page)}
+.top{position:sticky;top:0;z-index:4;background:var(--navy);color:var(--on-navy);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top button{background:none;border:0;color:var(--on-navy);font:600 22px var(--fb);cursor:pointer;padding:0 6px 0 0;line-height:1}
+.top b{font:700 16px var(--fd);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top small{font-size:11.5px;color:var(--on-navy2)}
+.sinal{font:600 11px var(--fb);border-radius:99px;padding:3px 8px;background:#1f7a3a;color:#fff;border:0;cursor:pointer}
+.top .sinal{font:600 11px var(--fb);padding:4px 9px;flex:0 0 auto}
+.sinal.off,.top .sinal.off{background:#b23b3b}
+.demo-aviso{font-size:11.5px;background:var(--accent-soft);color:var(--ink);padding:6px 14px}
+.demo-aviso a{color:var(--accent-ink)}
+.cont{padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;flex:1;align-content:start}
+.c{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow)}
+.c h3{font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.c h3 small{font:500 12px var(--fb);color:var(--ink3)}
+.obra{cursor:pointer;display:grid;gap:6px}
+.obra .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.obra .nm b{font:700 15.5px var(--fd)}
+.prog{height:10px;border-radius:5px;background:var(--page);position:relative;overflow:hidden}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:5px}
+.prog u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.mut{font-size:12.5px;color:var(--ink2)}
+.pill{display:inline-block;font:600 11px var(--fb);border-radius:99px;padding:2px 8px}
+.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.g{background:var(--good-soft);color:var(--good)}.pill.a{background:var(--warn-soft);color:var(--warn)}.pill.b{background:var(--blue-soft);color:var(--blue)}
+.tempo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.tempo div{background:var(--page);border-radius:10px;padding:6px 2px;font-size:12px}
+.tempo b{display:block;font:700 16px var(--fd)}
+.sem{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.sem div{flex:0 0 52px;text-align:center;font-size:11.5px;background:var(--page);border-radius:10px;padding:6px 0}
+.sem b{display:block;font:700 13px var(--fd)}
+.tabs2{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:4px}
+.tabs2 button{font:600 13px var(--fb);border:0;border-radius:9px;padding:9px 4px;background:transparent;color:var(--ink2);cursor:pointer}
+.tabs2 button[aria-selected="true"]{background:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 12.5px var(--fb);border:1px solid var(--line);background:var(--page);color:var(--ink);border-radius:99px;padding:7px 11px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+.chips button.folga{opacity:.55;text-decoration:line-through}
+.fr{display:grid;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
+.fr:first-of-type{border-top:0}
+.fr .lin{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.seg button{font:600 12.5px var(--fb);border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:8px;padding:7px 4px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+label.f{display:block;font:600 12.5px var(--fb);margin:8px 0 3px}
+input.f,select.f,textarea.f{width:100%;font:14.5px var(--fb);padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
+.ins{margin-top:10px;width:100%;font:700 14px var(--fb);padding:10px;border-radius:10px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+:root[data-theme="dark"] .ins{color:var(--ink);border-color:var(--ink3)}
+.go{width:100%;font:700 15px var(--fb);padding:13px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
+.alertac{border:1px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.it{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:7px 0;border-top:1px solid var(--line)}
+.it:first-of-type{border-top:0}
+canvas{width:100%;height:150px;border:1px dashed var(--ink3);border-radius:10px;background:#fff;touch-action:none}
+.fila{border:1px solid var(--bad);background:var(--bad-soft);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.pdf{background:#fff;color:#111;border:1px solid #ccc;padding:18px 16px;font:12px/1.45 Inter,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.pdf h4{font:700 15px "Space Grotesk",Arial,sans-serif;margin:0}
+.pdf .hd{display:flex;justify-content:space-between;border-bottom:2px solid #0f2a44;padding-bottom:6px;margin-bottom:8px;gap:8px}
+.pdf table{width:100%;border-collapse:collapse;margin:4px 0 8px}
+.pdf td,.pdf th{border:1px solid #ccc;padding:3px 5px;text-align:left;font-size:11px}
+.pdf th{background:#eef2f6}
+.pdf .sec{font:700 11.5px Inter,Arial;text-transform:uppercase;letter-spacing:.05em;color:#0f2a44;margin-top:8px}
+.pdf img{height:60px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:20;max-width:calc(100% - 32px)}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><button id="voltar" aria-label="Voltar" hidden>‹</button><div style="flex:1;min-width:0"><b id="tt">Diário de Obra</b><br><small id="st">Obras em andamento</small></div><button class="sinal" id="sinal" title="Simular queda de sinal">com sinal</button></div>
+<div class="demo-aviso">Demonstração com obras, pessoas e clima fictícios. Nada é salvo. <a href="../../diario-de-obra.html" target="_top">Sobre o produto</a></div>
+<div class="cont" id="v"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var HOJE="30/11/2026 (seg)";
+var OBRAS=[
+{cod:"OB-021",nome:"Residencial Ipê",bairro:"Portão, Curitiba",feito:46,prev:52,etapas:["Alvenaria","Instalações elétricas"],nDiario:57,
+ equipe:[["João (mestre)",""],["Paulo","Alvenaria"],["Rafael","Alvenaria"],["Sérgio","Instalações elétricas"],["Tiago","Instalações elétricas"],["Vitor","Alvenaria"]],folga:"Vitor",
+ frentes:[{s:"Alvenaria 2º pavimento",e:"Alvenaria",st:"atrasado",chuva:false,p:60},{s:"Eletrodutos 1º pavimento",e:"Instalações elétricas",st:"hoje",chuva:false,p:30},{s:"Contrapiso térreo",e:"Revestimentos",st:"hoje",chuva:false,p:0},{s:"Impermeabilização da laje",e:"Cobertura",st:"próximos",chuva:true,p:0}]},
+{cod:"OB-024",nome:"Casa Araucária",bairro:"Santa Felicidade, Curitiba",feito:18,prev:15,etapas:["Fundação"],nDiario:12,
+ equipe:[["Marcos (mestre)",""],["Luan","Fundação"],["Ênio","Fundação"]],folga:"",
+ frentes:[{s:"Baldrame",e:"Fundação",st:"hoje",chuva:true,p:40},{s:"Impermeabilização do baldrame",e:"Fundação",st:"próximos",chuva:true,p:0}]},
+{cod:"OB-019",nome:"Sobrado Jacarandá",bairro:"Boa Vista, Curitiba",feito:100,prev:100,etapas:[],nDiario:131,pos:true,equipe:[],frentes:[]}];
+var CLIMA={per:[["Manhã","17°","10%"],["Tarde","24°","70%"],["Noite","19°","40%"],["Ontem","real 21°","2 mm"]],sem:[["ter","22°","20%"],["qua","25°","10%"],["qui","23°","60%"],["sex","20°","80%"],["sáb","19°","30%"],["dom","21°","10%"],["seg","24°","20%"]]};
+var tela="inicio",ob=null,aba="lancar",D=null,online=true,fila=[],assin=null;
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){document.querySelectorAll(".toast").forEach(function(x){x.remove()});var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2800)}
+function novoDia(o){return{pres:{},cond:{},oc:[],mat:[],vis:[],itens:[]}}
+function top(t,s,back){document.getElementById("tt").textContent=t;document.getElementById("st").textContent=s;document.getElementById("voltar").hidden=!back}
+function vInicio(){top("Diário de Obra","Obras · "+HOJE,false);
+ return '<div class="c"><h3>Tempo hoje em Curitiba <small>previsão + real de ontem</small></h3><div class="tempo">'+CLIMA.per.map(function(p){return'<div>'+p[0]+'<b>'+p[1]+'</b>'+p[2]+'</div>'}).join("")+'</div></div>'+
+ OBRAS.map(function(o,i){var d=o.feito-o.prev;return'<div class="c obra" data-o="'+i+'"><div class="nm"><b>'+o.nome+'</b>'+(o.pos?'<span class="pill b">pós-obra</span>':d<0?'<span class="pill r">'+d+' pp</span>':'<span class="pill g">+'+d+' pp</span>')+'</div><div class="mut">'+o.cod+' · '+o.bairro+'</div><div class="prog"><i style="width:'+o.feito+'%"></i><u style="left:'+o.prev+'%"></u></div><div class="mut">'+o.feito+'% feito · '+o.prev+'% previsto'+(o.etapas.length?' · em execução: '+o.etapas.join(", "):' · garantias e chamados')+'</div></div>'}).join("")+
+ '<p class="mut" style="text-align:center">Toque numa obra para abrir o diário de hoje.</p>'}
+function vObra(){top(ob.nome,ob.cod+" · diário nº "+(ob.nDiario+1)+" · "+HOJE,true);
+ if(ob.pos)return'<div class="c"><h3>Pós-obra</h3><p class="mut" style="margin:0">Obra entregue. Aqui ficam as garantias por sistema, os chamados do cliente com prazo e a manutenção preventiva. Nesta demonstração, o fluxo completo está nas duas obras em andamento.</p></div>';
+ var sens=ob.frentes.filter(function(f){return f.chuva&&f.st==="hoje"});
+ var h='<div class="c"><h3>Tempo hoje <small>8h às 20h</small></h3><div class="tempo">'+CLIMA.per.map(function(p){return'<div>'+p[0]+'<b>'+p[1]+'</b>'+p[2]+'</div>'}).join("")+'</div><div class="sem" style="margin-top:8px">'+CLIMA.sem.map(function(p){return'<div>'+p[0]+'<b>'+p[1]+'</b>'+p[2]+'</div>'}).join("")+'</div></div>'+
+ (sens.length?'<div class="alertac"><b>Chuva acima do limite à tarde (70%).</b> '+sens.map(function(f){return esc(f.s)}).join(", ")+' é sensível a chuva: confirme com o engenheiro antes de começar.</div>':'')+
+ '<div class="tabs2" role="tablist"><button data-ab="lancar" aria-selected="'+(aba==="lancar")+'">Lançar</button><button data-ab="lancados" aria-selected="'+(aba==="lancados")+'">Lançados ('+D.itens.length+')</button><button data-ab="crono" aria-selected="'+(aba==="crono")+'">Cronograma</button></div>';
+ if(aba==="crono")return h+vCrono();if(aba==="lancados")return h+vLanc();return h+vLancar();}
+function vCrono(){return'<div class="c"><h3>Cronograma e frentes <small>regra 50/50</small></h3>'+ob.frentes.map(function(f){return'<div class="it"><span>'+esc(f.s)+'<br><span class="mut">'+f.e+'</span></span><span style="text-align:right">'+(f.st==="atrasado"?'<span class="pill r">atrasado</span>':f.st==="hoje"?'<span class="pill a">hoje</span>':f.st==="concluído"?'<span class="pill g">concluído</span>':'<span class="pill b">próx. 7 dias</span>')+'<br><span class="mut">'+f.p+'%</span></span></div>'}).join("")+'<p class="mut" style="margin:8px 0 0">Lançou a frente no diário assinado = começou (50%). Marcou Terminou = 100% e data real de fim.</p></div>'}
+function vLancar(){var falta=[];if(!Object.keys(D.pres).length)falta.push("presença");if(ob.frentes.some(function(f,i){return(f.st!=="próximos"&&f.st!=="concluído")&&!D.cond[i]}))falta.push("frentes do dia");
+ return(falta.length?'<div class="alertac" style="border-color:var(--blue);background:var(--blue-soft)"><b>Falta conferir hoje:</b> '+falta.join(" e ")+'.</div>':'')+
+ '<div class="c"><h3>Presença <small>toque em quem veio</small></h3><div class="chips">'+ob.equipe.map(function(p,i){var f=p[0]===ob.folga;return'<button data-pr="'+i+'" aria-pressed="'+(!!D.pres[i])+'"'+(f?' class="folga" title="folga da escala"':'')+'>'+esc(p[0])+'</button>'}).join("")+'</div>'+(ob.folga?'<p class="mut" style="margin:6px 0 0">'+ob.folga+' está de folga pela escala e já vem apontado.</p>':'')+'<button class="ins" data-ins="pres">Inserir presença</button></div>'+
+ '<div class="c"><h3>Frentes do dia <small>deu para trabalhar?</small></h3>'+ob.frentes.map(function(f,i){if(f.st==="próximos"||f.st==="concluído")return"";return'<div class="fr"><div class="lin"><span><b>'+esc(f.s)+'</b><br><span class="mut">'+f.e+(f.chuva?' · sensível a chuva':'')+'</span></span>'+(f.st==="atrasado"?'<span class="pill r">atrasado</span>':'')+'</div><div class="seg">'+["Não deu","Continua","Terminou"].map(function(c){return'<button data-fr="'+i+'" data-c="'+c+'" aria-pressed="'+(D.cond[i]===c)+'">'+c+'</button>'}).join("")+'</div></div>'}).join("")+'<button class="ins" data-ins="fr">Inserir frentes</button></div>'+
+ '<div class="c"><h3>Ocorrência</h3><label class="f" for="oT">Tipo</label><select class="f" id="oT"><option>Segurança</option><option>Qualidade</option><option>Clima</option><option>Projeto</option><option>Vizinho</option></select><label class="f" for="oD">O que aconteceu</label><input class="f" id="oD" value="Andaime sem guarda-corpo na fachada norte"><label class="f" for="oP">Direcionar a</label><select class="f" id="oP"><option value="">ninguém por enquanto (Aberta)</option><option>Engenheiro</option><option>Técnico de segurança</option></select><p class="mut" style="margin:6px 0 0">Emergência: 192 SAMU · 193 Bombeiros · 190 Polícia</p><button class="ins" data-ins="oc">Inserir ocorrência</button></div>'+
+ '<div class="c"><h3>Material recebido</h3><label class="f" for="mF">Fornecedor</label><input class="f" id="mF" value="Depósito Exemplo"><label class="f" for="mI">O que chegou</label><input class="f" id="mI" value="Cimento CP-II 50 kg · 40 sacos"><label class="f" for="mV">Veio tudo?</label><select class="f" id="mV"><option>Sim</option><option>Parcial</option><option>Recusado</option></select><p class="mut" style="margin:6px 0 0">Foto da nota e da mercadoria: reduzida no celular e enviada para a pasta da obra no Drive.</p><button class="ins" data-ins="mat">Inserir material</button></div>'+
+ '<button class="go" data-ab="lancados">Conferir e assinar</button>'}
+function vLanc(){var it=D.itens;return'<div class="c"><h3>Inserido hoje <small>'+it.length+' itens</small></h3>'+(it.length?it.map(function(x,i){return'<div class="it"><span>'+esc(x)+'</span><button class="sinal" style="background:var(--page);color:var(--ink2)" data-del="'+i+'">excluir</button></div>'}).join(""):'<p class="mut" style="margin:0">Nada inserido. Volte em Lançar.</p>')+'</div>'+
+ (fila.length?'<div class="fila"><b>'+fila.length+' diário na fila do celular.</b> Sobe sozinho quando o sinal voltar. Toque em "sem sinal" no topo para simular a volta.</div>':'')+
+ '<div class="c"><h3>Assinatura <small>com o dedo</small></h3><canvas id="cv" width="600" height="220"></canvas><div style="display:flex;justify-content:space-between;margin-top:6px"><span class="mut">Mestre de obras</span><a href="#" id="limpa" class="mut">limpar</a></div></div>'+
+ '<button class="go" id="gerar">Assinar e gerar PDF</button>'}
+function vPdf(){top("Diário nº "+(ob.nDiario+1),ob.nome+" · PDF A4 salvo no Drive",true);var cod="DO-"+ob.cod.slice(3)+"-"+(ob.nDiario+1)+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ var pres=ob.equipe.filter(function(p,i){return D.pres[i]}),fr=ob.frentes.map(function(f,i){return[f,D.cond[i]]}).filter(function(x){return x[1]});
+ return'<div class="pdf"><div class="hd"><div><h4>Diário de Obra nº '+(ob.nDiario+1)+'</h4>'+ob.nome+' · '+ob.cod+'<br>'+ob.bairro+'</div><div style="text-align:right">30/11/2026<br>Manhã 17° (10%) · Tarde 24° (70%)</div></div>'+
+ '<div class="sec">Equipe ('+pres.length+')</div><table><tr><th>Pessoa</th><th>Etapa</th></tr>'+pres.map(function(p){return'<tr><td>'+esc(p[0])+'</td><td>'+(p[1]||"apontamento")+'</td></tr>'}).join("")+(ob.folga?'<tr><td>'+ob.folga+'</td><td>folga da escala</td></tr>':'')+'</table>'+
+ '<div class="sec">Frentes</div><table><tr><th>Serviço</th><th>Condição</th></tr>'+(fr.length?fr.map(function(x){return'<tr><td>'+esc(x[0].s)+'</td><td>'+x[1]+'</td></tr>'}).join(""):'<tr><td colspan="2">Sem frentes lançadas</td></tr>')+'</table>'+
+ '<div class="sec">Ocorrências</div><table>'+(D.oc.length?D.oc.map(function(o){return'<tr><td>'+esc(o)+'</td></tr>'}).join(""):'<tr><td>Nenhuma</td></tr>')+'</table>'+
+ '<div class="sec">Materiais</div><table>'+(D.mat.length?D.mat.map(function(o){return'<tr><td>'+esc(o)+'</td></tr>'}).join(""):'<tr><td>Nenhum</td></tr>')+'</table>'+
+ '<div class="sec">Assinaturas</div><table><tr><td>'+(assin?'<img src="'+assin+'" alt="assinatura">':'')+'<br>Mestre de obras · 30/11/2026 17:42</td><td style="color:#777">Engenheiro responsável<br>pendente: e-mail de sexta às 17h com o link de assinatura</td></tr></table>'+
+ '<div style="font-size:10px;color:#555;border-top:1px solid #ccc;padding-top:4px">Código de verificação '+cod+' · dia travado após assinatura; mudanças só por correção com motivo</div></div>'+
+ '<div class="c"><h3>O que o app fez agora</h3><div class="it"><span>Gravou o diário com número sequencial</span><span class="pill g">ok</span></div><div class="it"><span>Atualizou o cronograma pela regra 50/50</span><span class="pill g">'+fr.length+(fr.length===1?' frente':' frentes')+'</span></div><div class="it"><span>Salvou PDF e fotos na pasta da obra</span><span class="pill g">Drive</span></div><div class="it"><span>Visto do engenheiro</span><span class="pill a">sexta 17h</span></div></div>'+
+ '<button class="go" id="fim">Voltar às obras</button>'}
+var cv,ctx,des=false,riscou=false;
+function render(){var v=document.getElementById("v");v.innerHTML=tela==="inicio"?vInicio():tela==="obra"?vObra():vPdf();window.scrollTo(0,0);
+ cv=document.getElementById("cv");if(cv){ctx=cv.getContext("2d");ctx.lineWidth=4;ctx.lineCap="round";ctx.strokeStyle="#0f2a44";riscou=false;
+  function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+  cv.onpointerdown=function(e){des=true;riscou=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p[0],p[1])};cv.onpointermove=function(e){if(!des)return;var p=pos(e);ctx.lineTo(p[0],p[1]);ctx.stroke()};cv.onpointerup=cv.onpointerleave=function(){des=false}}}
+function inserir(k){
+ if(k==="pres"){var n=Object.keys(D.pres).length;if(!n){toast("Toque em quem veio hoje.");return}D.itens=D.itens.filter(function(x){return x.indexOf("Presença")!==0});D.itens.push("Presença: "+n+" pessoas"+(ob.folga?" + 1 folga":""));toast("Presença inserida.")}
+ if(k==="fr"){var c=Object.keys(D.cond);if(!c.length){toast("Marque a condição de cada frente.");return}D.itens=D.itens.filter(function(x){return x.indexOf("Frente")!==0});c.forEach(function(i){D.itens.push("Frente: "+ob.frentes[i].s+" · "+D.cond[i])});toast("Frentes inseridas. O cronograma muda quando o diário for assinado.")}
+ if(k==="oc"){var t=document.getElementById("oT").value,d=document.getElementById("oD").value,p=document.getElementById("oP").value;var s=t+": "+d+" · "+(p?"Encaminhada a "+p:"Aberta");D.oc.push(s);D.itens.push("Ocorrência "+s);toast("Ocorrência "+(p?"encaminhada":"aberta")+". O prazo de solução (SLA) começa agora.")}
+ if(k==="mat"){var f=document.getElementById("mF").value,i=document.getElementById("mI").value,vv=document.getElementById("mV").value;D.mat.push(f+" · "+i+" · "+(vv==="Sim"?"completo":vv.toLowerCase()));D.itens.push("Material: "+i+(vv==="Sim"?"":" · "+vv.toLowerCase()));
+  if(vv!=="Sim"){var o="Material: "+i+" veio "+vv.toLowerCase()+" · cobrar "+f;D.oc.push(o);D.itens.push("Ocorrência "+o);toast("Entrega "+vv.toLowerCase()+": virou ocorrência do tipo Material para cobrar o fornecedor.")}else toast("Material inserido.")}
+ render()}
+function gerar(){if(!D.itens.length){toast("Nada lançado: no app real, fechar o dia vazio pede justificativa.");return}if(!riscou){toast("Assine com o dedo no quadro.");return}
+ assin=cv.toDataURL();
+ if(!online){fila.push({ob:ob,D:D,assin:assin});toast("Sem sinal: diário, fotos e assinatura foram para a fila do celular.");render();return}
+ salvar();tela="pdf";render()}
+function salvar(){ob.frentes.forEach(function(f,i){var c=D.cond[i];if(c==="Terminou"){f.st="concluído";f.p=100}else if(c==="Continua"||c==="Não deu"){if(f.p<50&&c==="Continua")f.p=50}})}
+document.getElementById("v").addEventListener("click",function(e){var t=e.target.closest("[data-o],[data-ab],[data-pr],[data-fr],[data-ins],[data-del],#gerar,#fim,#limpa");if(!t)return;
+ if(t.dataset.o!=null){ob=OBRAS[+t.dataset.o];D=novoDia(ob);aba="lancar";tela="obra";render();return}
+ if(t.dataset.ab){aba=t.dataset.ab;render();return}
+ if(t.dataset.pr!=null){var i=+t.dataset.pr;if(ob.equipe[i][0]===ob.folga){toast("Folga pela escala. Se veio, toque de novo para lançar.");ob.folga="";render();return}D.pres[i]=!D.pres[i];if(!D.pres[i])delete D.pres[i];render();return}
+ if(t.dataset.fr!=null){D.cond[t.dataset.fr]=t.dataset.c;render();return}
+ if(t.dataset.ins){inserir(t.dataset.ins);return}
+ if(t.dataset.del!=null){D.itens.splice(+t.dataset.del,1);render();return}
+ if(t.id==="gerar"){gerar();return}
+ if(t.id==="fim"){ob.nDiario++;tela="inicio";render();return}
+ if(t.id==="limpa"){e.preventDefault();ctx.clearRect(0,0,cv.width,cv.height);riscou=false}});
+document.getElementById("voltar").onclick=function(){if(tela==="pdf"){ob.nDiario++;tela="inicio"}else tela=tela==="obra"?"inicio":"inicio";render()};
+document.getElementById("sinal").onclick=function(){online=!online;this.textContent=online?"com sinal":"sem sinal";this.classList.toggle("off",!online);
+ if(online&&fila.length){var q=fila.shift();ob=q.ob;D=q.D;assin=q.assin;salvar();toast("Sinal voltou: a fila subiu sozinha.");tela="pdf";render()}else toast(online?"Sinal de volta.":"Simulando queda de sinal no canteiro.")};
+render();
+})();
+</script>
+</body>
+</html>

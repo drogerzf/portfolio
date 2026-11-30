@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Controle de KM</title>
+<meta name="description" content="Demonstração navegável do Controle de KM com dados fictícios: envio do motorista, alertas automáticos e aprovação de ajustes.">
+<link rel="stylesheet" href="../../estilo.css">
+<style>
+.dbar{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13.5px}
+.dbar .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 18px}
+.tabs button{font:600 14px var(--fb);border:1px solid var(--line);background:var(--surface);color:var(--ink2);padding:9px 14px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media (max-width:760px){.k4{grid-template-columns:repeat(2,1fr)}}
+.k4 div{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.k4 b{display:block;font:700 clamp(20px,3.4vw,28px)/1.1 var(--fd)}
+.k4 span{font-size:13px;color:var(--ink2)}
+.g2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media (max-width:900px){.g2{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--ring);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.box h3{font-size:16px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.box h3 small{font:500 13px var(--fb);color:var(--ink3)}
+.barra{display:grid;grid-template-columns:78px 1fr 64px;gap:10px;align-items:center;font-size:13.5px;padding:5px 0}
+.barra .tr{height:12px;background:var(--page);border-radius:6px;overflow:hidden}
+.barra .tr i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.pill{display:inline-block;font:600 11.5px var(--fb);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.pill.ok{background:var(--good-soft);color:var(--good)}.pill.al{background:var(--bad-soft);color:var(--bad)}.pill.rt{background:var(--warn-soft);color:var(--warn)}.pill.aj{background:var(--blue-soft);color:var(--blue)}
+.cel{width:340px;max-width:100%;margin:0 auto;border:10px solid #0b1520;border-radius:34px;background:var(--page);padding:18px 16px 22px;box-shadow:0 20px 50px rgba(15,42,68,.2)}
+.cel h3{font-size:18px;margin-bottom:2px}
+.cel label{display:block;font:600 13px var(--fb);margin:12px 0 4px}
+.cel select,.cel input[type=number],.cel input[type=text],.cel textarea{width:100%;font:15px var(--fb);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.cel .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cel .seg button{font:600 14px var(--fb);padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.cel .seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.cel .go{width:100%;margin-top:16px;font:700 15px var(--fb);padding:13px;border:0;border-radius:12px;background:var(--accent);color:#fff;cursor:pointer}
+.cel .dica{font-size:12.5px;color:var(--ink3);margin-top:4px}
+.cel .foto{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.qr button{font:600 12.5px var(--fb);border:1px dashed var(--ink3);background:transparent;color:var(--ink);border-radius:8px;padding:6px 8px;cursor:pointer}
+.ladoalado{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.ladoalado{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:12px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+.mini-btn{font:600 13px var(--fb);border-radius:8px;padding:6px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.mini-btn.sim{background:var(--good);border-color:var(--good);color:#fff}
+.vazio{color:var(--ink3);font-size:14px;padding:10px 0}
+.filtro{font:14px var(--fb);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.trilha{font-size:12.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html"><i>D</i>Dennis R. F.</a>
+<nav><a href="../../controle-de-km.html">Sobre o produto</a><a href="../../index.html#solucoes">Soluções</a></nav>
+</div></header>
+<div class="dbar"><div class="wrap"><span><b>Demonstração</b> com placas, nomes e quilometragens fictícios. Nada é salvo: recarregue a página para recomeçar.</span><span id="relogio"></span></div></div>
+<main class="wrap">
+<h1 style="font-size:clamp(26px,4vw,36px);margin-top:28px">Controle de KM</h1>
+<p style="color:var(--ink2);margin:6px 0 0;max-width:70ch">Comece pelo celular do motorista: registre uma saída ou chegada e veja o painel reagir. Depois aprove ou recuse os pedidos de ajuste como gestor.</p>
+<div class="tabs" role="tablist">
+<button role="tab" data-t="motorista" aria-selected="true">1. Celular do motorista</button>
+<button role="tab" data-t="painel" aria-selected="false">2. Painel do gestor <span class="n" id="nAl"></span></button>
+<button role="tab" data-t="ajustes" aria-selected="false">3. Ajustes <span class="n" id="nAj"></span></button>
+<button role="tab" data-t="jornadas" aria-selected="false">4. Jornadas</button>
+</div>
+<div id="view"></div>
+</main>
+<footer class="rodape"><div class="wrap"><span>Dennis R. F. · Curitiba/PR</span><span>Protótipo autoral, dados fictícios. Versão 2.0, nov/2026</span></div></footer>
+<script>
+(function(){
+"use strict";
+var PLACAS={RFZ1A23:{mod:"Strada",km:48210,med:60},SBK7C89:{mod:"Saveiro",km:72640,med:80},TGM5E67:{mod:"Hilux",km:105300,med:180},QTA4B56:{mod:"Onix",km:31020,med:45},PLX2D90:{mod:"Master",km:88450,med:110},MNO8F12:{mod:"Kwid",km:19870,med:35}};
+var MOT=["Ana P.","Bruno S.","Carla M.","Diego R.","Elias T.","Fábio L.","Gisele N.","Hugo V."];
+var ALERTAS={semcheg:"Sem chegada há mais de 24 h",regress:"KM final menor que o inicial",salto:"Salto de KM acima de 3x a média da placa",gap:"KM sem registro entre duas jornadas",veloc:"Velocidade média acima de 110 km/h",dup:"Envio duplicado",semsaida:"Chegada sem saída aberta",longa:"Jornada acima de 14 h",semfoto:"Envio sem foto do painel"};
+var s=20261130;function rnd(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function H(d,h,m){return new Date(2026,10,d,h,m||0).getTime()}
+var J=[],id=0,AJ=[],agora=H(30,11,0);
+function nova(p,mot,ini,t0,fim,t1,foto){J.push({id:++id,placa:p,mot:mot,ini:ini,t0:t0,fim:fim,t1:t1,foto:foto!==false,orig:null});}
+// gera o mês
+var dias=[];for(var d=3;d<=28;d++){var w=new Date(2026,10,d).getDay();if(w>0&&w<6)dias.push(d)}
+Object.keys(PLACAS).forEach(function(p,pi){var o=PLACAS[p].km;
+ dias.forEach(function(d,di){if((di+pi)%(pi<2?1:2)&&pi!==2)return;if(pi===2&&di%3)return;
+  var km=Math.round(PLACAS[p].med*(0.6+rnd()*0.8)),h0=7+Math.floor(rnd()*3),dur=Math.max(1,Math.round(km/48*10)/10),t0=H(d,h0,Math.floor(rnd()*50));
+  nova(p,MOT[(pi*3+di)%MOT.length],o,t0,o+km,t0+dur*3600e3+rnd()*1800e3);o+=km;});
+ PLACAS[p].atual=o;});
+// anomalias da simulação
+function ultima(p){for(var i=J.length-1;i>=0;i--)if(J[i].placa===p)return J[i]}
+var r=J.filter(function(j){return j.placa==="RFZ1A23"});r[5].ini+=85;for(var i=6;i<r.length;i++){r[i].ini+=85;r[i].fim+=85}r[5].fim+=85;PLACAS.RFZ1A23.atual+=85;
+r[9].t1=r[9].t0+15.5*3600e3;
+var sb=J.filter(function(j){return j.placa==="SBK7C89"});sb[7].fim=sb[7].ini-34;sb[7].orig=null;
+var tg=ultima("TGM5E67");nova("TGM5E67","Diego R.",tg.fim,H(28,15,0),null,null);
+var qa=ultima("QTA4B56");var certo=qa.fim;qa.fim=certo*10;AJ.push({id:1,jid:qa.id,de:qa.fim,para:certo,mot:qa.mot,motivo:"Digitei um zero a mais na chegada",st:"pendente",foto:true});
+var pl=J.filter(function(j){return j.placa==="PLX2D90"});pl[3].t1=pl[3].t0+1.2*3600e3;pl[3].fim=pl[3].ini+260;(function(){var o=pl[3].fim;for(var k=4;k<pl.length;k++){var d=pl[k].fim-pl[k].ini;pl[k].ini=o;pl[k].fim=o+d;o+=d}PLACAS.PLX2D90.atual=o})();
+var mn=J.filter(function(j){return j.placa==="MNO8F12"});var dp=mn[4];J.push({id:++id,placa:dp.placa,mot:dp.mot,ini:dp.ini,t0:dp.t0+90e3,fim:dp.fim,t1:dp.t1+60e3,foto:true,orig:null});
+mn[2].foto=false;
+J.push({id:++id,placa:"SBK7C89",mot:"Bruno S.",ini:null,t0:null,fim:PLACAS.SBK7C89.atual+40,t1:H(27,18,10),foto:true,orig:null,orf:true});
+AJ.push({id:2,jid:sb[7].id,de:sb[7].fim,para:sb[8].ini,mot:sb[7].mot,motivo:"Inverti os números da chegada",st:"pendente",foto:true});
+J.sort(function(a,b){return (a.t0||a.t1)-(b.t0||b.t1)});
+
+function checar(){J.forEach(function(j){j.al=[]});
+ var porP={};J.forEach(function(j){(porP[j.placa]=porP[j.placa]||[]).push(j)});
+ Object.keys(porP).forEach(function(p){var L=porP[p],ant=null,med=PLACAS[p].med;
+  L.forEach(function(j){
+   if(j.orf){j.al.push("semsaida");return}
+   if(j.fim==null){if(agora-j.t0>24*3600e3)j.al.push("semcheg");}
+   else{var km=j.fim-j.ini;if(km<0)j.al.push("regress");else if(km>3*med)j.al.push("salto");
+    var hrs=(j.t1-j.t0)/3600e3;if(km>0&&hrs>0&&km/hrs>110)j.al.push("veloc");if(hrs>14)j.al.push("longa");}
+   if(!j.foto)j.al.push("semfoto");
+   if(ant&&ant.fim!=null&&!ant.orf){if(j.ini===ant.ini&&Math.abs(j.t0-ant.t0)<5*60e3)j.al.push("dup");else if(j.ini-ant.fim>5&&ant.al.indexOf("salto")<0&&ant.al.indexOf("regress")<0)j.al.push("gap");}
+   ant=j;});});}
+function kmCons(j){return(!j.al.length&&j.fim!=null&&!j.orf)?j.fim-j.ini:0}
+function emRota(){return J.filter(function(j){return j.fim==null&&!j.orf})}
+var fmt=function(n){return n.toLocaleString("pt-BR")};
+function dt(t){var d=new Date(t);return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){document.querySelectorAll(".toast").forEach(function(x){x.remove()});var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+var aba="motorista",F={placa:"RFZ1A23",tipo:null,mot:"Ana P.",km:"",foto:true},filtroAl="";
+
+function vMot(){var ab=emRota().filter(function(j){return j.placa===F.placa})[0];var tipo=ab?"chegada":"saida";F.tipo=tipo;
+ var ult=ab?ab.ini:PLACAS[F.placa].atual;
+ return '<div class="ladoalado"><div class="cel"><div class="eyebrow" style="font-size:10.5px">Formulário no celular</div><h3>'+(tipo==="saida"?"Registrar saída":"Registrar chegada")+'</h3>'+
+ '<div class="dica">Na vida real, o QR code no painel abre este formulário com a placa escolhida.</div>'+
+ '<label>Veículo (QR code)</label><div class="qr">'+Object.keys(PLACAS).map(function(p){return '<button data-qr="'+p+'"'+(p===F.placa?' style="border-style:solid;border-color:var(--accent);color:var(--accent-ink)"':'')+'>'+p+'</button>'}).join("")+'</div>'+
+ '<label for="fm">Motorista</label><select id="fm">'+MOT.map(function(m){return '<option'+(m===F.mot?' selected':'')+'>'+m+'</option>'}).join("")+'</select>'+
+ '<label for="fk">KM no painel</label><input id="fk" type="number" inputmode="numeric" placeholder="ex.: '+fmt(ult+(tipo==="saida"?0:PLACAS[F.placa].med))+'" value="'+esc(F.km)+'">'+
+ '<div class="dica">'+(tipo==="saida"?"Último KM registrado: "+fmt(ult):"Saiu às "+dt(ab.t0)+" com "+fmt(ab.ini)+" km")+'</div>'+
+ '<label class="foto"><input type="checkbox" id="ff"'+(F.foto?' checked':'')+'> Anexar foto do painel (simulada)</label>'+
+ '<button class="go" id="env">Enviar '+(tipo==="saida"?"saída":"chegada")+'</button>'+
+ '<div class="dica" style="margin-top:12px">Errou? <a href="#" id="pedAj">Pedir ajuste</a></div></div>'+
+ '<div class="box"><h3>O que testar</h3><ol class="passos">'+
+ '<li><span><b>Saída e chegada normais.</b> Escolha uma placa parada, envie a saída e depois a chegada com uns 60 km a mais. A jornada entra no total.</span></li>'+
+ '<li><span><b>Erro de digitação.</b> Na chegada, digite um zero a mais. O painel separa a jornada como alerta e ela sai do KM considerado.</span></li>'+
+ '<li><span><b>KM regressivo.</b> Digite na chegada um número menor que o da saída.</span></li>'+
+ '<li><span><b>Sem foto.</b> Desmarque a foto e envie.</span></li>'+
+ '<li><span><b>Pedir ajuste.</b> Use o link abaixo do botão. O pedido vai para a aba Ajustes, onde o gestor aprova olhando a foto.</span></li></ol>'+
+ '<p class="trilha" style="margin-top:14px">Placas em rota agora: '+(emRota().map(function(j){return j.placa}).join(", ")||"nenhuma")+'</p></div></div>';}
+function vPainel(){checar();var al=J.filter(function(j){return j.al.length}),ok=J.filter(function(j){return!j.al.length&&j.fim!=null}),rota=emRota();
+ var tot=J.reduce(function(a,j){return a+kmCons(j)},0);
+ var porP=Object.keys(PLACAS).map(function(p){var L=J.filter(function(j){return j.placa===p});return{p:p,n:L.length,km:L.reduce(function(a,j){return a+kmCons(j)},0),al:L.filter(function(j){return j.al.length}).length}}).sort(function(a,b){return b.km-a.km});
+ var mx=Math.max.apply(null,porP.map(function(x){return x.km}))||1;
+ var tipos={};al.forEach(function(j){j.al.forEach(function(a){tipos[a]=(tipos[a]||0)+1})});
+ var lista=al.filter(function(j){return!filtroAl||j.al.indexOf(filtroAl)>=0}).slice().reverse();
+ return '<div class="k4"><div><b>'+J.length+'</b><span>jornadas no mês</span></div><div><b>'+fmt(tot)+' km</b><span>considerados (sem alerta)</span></div><div><b class="ko">'+al.length+'</b><span>jornadas com alerta</span></div><div><b>'+rota.length+'</b><span>veículos em rota agora</span></div></div>'+
+ '<div class="g2"><div class="box"><h3>Alertas a revisar <small>'+al.length+' jornadas</small></h3>'+
+ '<select class="filtro" id="fAl" aria-label="Filtrar por tipo de alerta"><option value="">Todos os tipos</option>'+Object.keys(ALERTAS).map(function(k){return '<option value="'+k+'"'+(k===filtroAl?' selected':'')+'>'+ALERTAS[k]+' ('+(tipos[k]||0)+')</option>'}).join("")+'</select>'+
+ (lista.length?lista.map(function(j){return '<div class="alerta"><span class="dot">!</span><div><b>'+j.placa+' · '+esc(j.mot)+' · '+(j.t0?dt(j.t0):dt(j.t1))+'</b><span>'+j.al.map(function(a){return ALERTAS[a]}).join("; ")+(j.fim!=null&&j.ini!=null?' ('+fmt(j.ini)+' → '+fmt(j.fim)+')':'')+'</span></div></div>'}).join(""):'<p class="vazio">Nenhum alerta deste tipo.</p>')+'</div>'+
+ '<div style="display:grid;gap:16px;align-content:start"><div class="box"><h3>KM considerado por placa</h3>'+porP.map(function(x){return '<div class="barra"><span>'+x.p+'</span><span class="tr"><i style="width:'+(x.km/mx*100).toFixed(1)+'%"></i></span><span class="num">'+fmt(x.km)+'</span></div>'}).join("")+'</div>'+
+ '<div class="box"><h3>Em rota agora</h3>'+(rota.length?rota.map(function(j){var h=Math.round((agora-j.t0)/3600e3);return '<div class="alerta" style="border-top-color:var(--line)"><span class="dot" style="background:'+(h>24?'var(--bad)':'var(--warn)')+'">'+(h>24?'!':'→')+'</span><div><b>'+j.placa+' · '+esc(j.mot)+'</b><span>saiu '+dt(j.t0)+', há '+h+' h</span></div></div>'}).join(""):'<p class="vazio">Nenhum veículo na rua.</p>')+'</div></div></div>';}
+function vAjustes(){var pend=AJ.filter(function(a){return a.st==="pendente"}),feitos=AJ.filter(function(a){return a.st!=="pendente"});
+ function linha(a){var j=J.filter(function(x){return x.id===a.jid})[0];return '<tr><td>'+j.placa+'<br><span class="trilha">'+esc(a.mot)+'</span></td><td>'+esc(a.motivo)+'</td><td class="num">'+fmt(a.de)+'</td><td class="num"><b>'+fmt(a.para)+'</b></td><td>'+(a.foto?'<span class="pill aj">foto anexada</span>':'sem foto')+'</td><td>'+(a.st==="pendente"?'<button class="mini-btn sim" data-ap="'+a.id+'">Aprovar</button> <button class="mini-btn" data-rc="'+a.id+'">Recusar</button>':'<span class="pill '+(a.st==="aprovado"?"ok":"al")+'">'+a.st+'</span>')+'</td></tr>'}
+ return '<div class="box"><h3>Pedidos de ajuste <small>o original nunca é apagado</small></h3><div class="tw"><table class="t"><tr><th>Placa</th><th>Motivo</th><th class="num">Enviado</th><th class="num">Pedido</th><th>Prova</th><th>Decisão</th></tr>'+(pend.length?pend.map(linha).join(""):'<tr><td colspan="6" class="vazio">Nenhum pedido pendente.</td></tr>')+'</table></div></div>'+
+ (feitos.length?'<div class="box" style="margin-top:16px"><h3>Trilha de auditoria</h3><div class="tw"><table class="t"><tr><th>Placa</th><th>Motivo</th><th class="num">Original</th><th class="num">Ajustado</th><th>Foto</th><th>Decisão</th></tr>'+feitos.map(linha).join("")+'</table></div></div>':'');}
+function vJorn(){checar();var L=J.slice().reverse().slice(0,40);
+ return '<div class="box"><h3>Últimas jornadas <small>40 de '+J.length+'</small></h3><div class="tw"><table class="t"><tr><th>Placa</th><th>Motorista</th><th>Saída</th><th>Chegada</th><th class="num">KM</th><th>Situação</th></tr>'+L.map(function(j){var st=j.al.length?'<span class="pill al">'+ALERTAS[j.al[0]].split(" ").slice(0,3).join(" ")+'</span>':(j.fim==null?'<span class="pill rt">em rota</span>':'<span class="pill ok">ok</span>');if(j.orig!=null)st+=' <span class="pill aj">ajustado</span>';return '<tr><td>'+j.placa+'</td><td>'+esc(j.mot)+'</td><td>'+(j.t0?dt(j.t0)+'<br><span class="trilha">'+fmt(j.ini)+'</span>':'—')+'</td><td>'+(j.t1?dt(j.t1)+'<br><span class="trilha">'+fmt(j.fim)+'</span>':'—')+'</td><td class="num">'+(j.fim!=null&&j.ini!=null?fmt(j.fim-j.ini):'—')+'</td><td>'+st+'</td></tr>'}).join("")+'</table></div></div>';}
+function render(){checar();
+ document.getElementById("relogio").textContent="Relógio da simulação: "+dt(agora).replace(" ","/2026 ");
+ var na=J.filter(function(j){return j.al.length}).length,nj=AJ.filter(function(a){return a.st==="pendente"}).length;
+ document.getElementById("nAl").textContent=na;document.getElementById("nAj").textContent=nj;document.getElementById("nAj").hidden=!nj;
+ document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===aba)});
+ document.getElementById("view").innerHTML=aba==="motorista"?vMot():aba==="painel"?vPainel():aba==="ajustes"?vAjustes():vJorn();}
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b){aba=b.dataset.t;render()}});
+document.getElementById("view").addEventListener("click",function(e){var t=e.target;
+ if(t.dataset.qr){F.placa=t.dataset.qr;F.km="";render();return}
+ if(t.id==="env"){F.mot=document.getElementById("fm").value;F.foto=document.getElementById("ff").checked;var km=parseInt(document.getElementById("fk").value,10);
+  if(!(km>0)){toast("Digite o KM que aparece no painel.");return}
+  agora+=45*60e3;
+  if(F.tipo==="saida"){nova(F.placa,F.mot,km,agora,null,null,F.foto);toast("Saída registrada. "+F.placa+" está em rota.")}
+  else{var j=emRota().filter(function(x){return x.placa===F.placa})[0];agora+=Math.min(10,Math.max(1,Math.round((km-j.ini)/50)))*3600e3;j.fim=km;j.t1=agora;j.foto=j.foto&&F.foto;if(km>j.ini&&km-j.ini<=3*PLACAS[F.placa].med)PLACAS[F.placa].atual=km;
+   checar();toast(j.al.length?"Chegada registrada com alerta: "+ALERTAS[j.al[0]]+".":"Chegada registrada: "+fmt(km-j.ini)+" km entram no total.")}
+  F.km="";render();return}
+ if(t.id==="pedAj"){e.preventDefault();var mine=J.filter(function(j){return j.placa===F.placa&&j.fim!=null&&!j.orf}).pop();if(!mine){toast("Nenhuma chegada desta placa para ajustar.");return}
+  var para=mine.fim>mine.ini?mine.fim:mine.ini+PLACAS[F.placa].med;
+  if(mine.fim-mine.ini>3*PLACAS[F.placa].med)para=Math.round(mine.fim/10);
+  AJ.push({id:AJ.length+1,jid:mine.id,de:mine.fim,para:para,mot:document.getElementById("fm").value,motivo:"Pedido feito na demonstração",st:"pendente",foto:true});
+  toast("Pedido de ajuste enviado: "+fmt(mine.fim)+" → "+fmt(para)+". Veja na aba Ajustes.");render();return}
+ var ap=t.dataset.ap,rc=t.dataset.rc;
+ if(ap||rc){var a=AJ.filter(function(x){return String(x.id)===(ap||rc)})[0];a.st=ap?"aprovado":"recusado";
+  if(ap){var j2=J.filter(function(x){return x.id===a.jid})[0];j2.orig=j2.fim;j2.fim=a.para;if(a.para>j2.ini)PLACAS[j2.placa].atual=Math.max(PLACAS[j2.placa].atual,a.para)}
+  checar();toast(ap?"Ajuste aprovado. O KM original ficou guardado na trilha.":"Ajuste recusado. A jornada segue em alerta.");render();}
+});
+document.getElementById("view").addEventListener("change",function(e){if(e.target.id==="fAl"){filtroAl=e.target.value;render()}if(e.target.id==="fm")F.mot=e.target.value;if(e.target.id==="fk")F.km=e.target.value;});
+render();
+})();
+</script>
+</body>
+</html>

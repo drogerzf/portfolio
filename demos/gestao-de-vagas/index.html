@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Gestão de Vagas</title>
+<meta name="description" content="Demonstração navegável da Gestão de Vagas com dados fictícios: tela da consultora e painel da gestão em What's up, Follow up e Close up.">
+<link rel="stylesheet" href="../../estilo.css">
+<style>
+.dbar{background:var(--accent-soft);border-bottom:1px solid var(--line);font-size:13.5px}
+.dbar .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 18px;align-items:center}
+.tabs button{font:600 14px var(--fb);border:1px solid var(--line);background:var(--surface);color:var(--ink2);padding:9px 14px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs select{font:14px var(--fb);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+@media (max-width:820px){.res{grid-template-columns:repeat(2,1fr)}}
+.res button{text-align:left;background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);cursor:pointer;color:var(--ink);font:inherit}
+.res button[aria-pressed="true"]{outline:2px solid var(--accent)}
+.res b{display:block;font:700 26px/1.1 var(--fd)}.res span{font-size:12.5px;color:var(--ink2)}
+.res .vm b{color:var(--bad)}
+.box{background:var(--surface);border:1px solid var(--ring);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.box h3{font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.box h3 small{font:500 13px var(--fb);color:var(--ink3)}
+.vg{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0 12px 10px;border-top:1px solid var(--line);border-left:4px solid var(--good)}
+.vg.at{border-left-color:var(--warn)}.vg.cr{border-left-color:var(--bad)}.vg.sl{border-left-color:var(--navy2)}
+@media (max-width:640px){.vg{grid-template-columns:46px 1fr}.vg .bt{grid-column:1/-1}}
+.tempo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--fd);background:var(--good-soft);color:var(--good)}
+.at .tempo{background:var(--warn-soft);color:var(--warn)}.cr .tempo{background:var(--bad-soft);color:var(--bad)}.sl .tempo{background:transparent;border:3px solid var(--navy2);color:var(--ink)}
+.vg b{display:block;font-size:15px}.vg .meta{font-size:13px;color:var(--ink2)}
+.vg .pp{font-size:13px;margin-top:2px}.vg .pp.late{color:var(--bad);font-weight:600}
+.etq{display:inline-block;font:600 11px var(--fb);border-radius:6px;padding:1px 6px;margin:3px 4px 0 0;background:var(--bad-soft);color:var(--bad)}
+.etq.am{background:var(--warn-soft);color:var(--warn)}.etq.st{background:var(--blue-soft);color:var(--blue)}
+.bt{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.b{font:600 12.5px var(--fb);border-radius:8px;padding:7px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.b.p{background:var(--navy);border-color:var(--navy);color:#fff}.b.g{background:var(--good);border-color:var(--good);color:#fff}.b.r{color:var(--bad);border-color:var(--bad)}
+.blocos{display:grid;gap:18px}
+.bl-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0 10px}
+.bl-h h2{font-size:22px}.bl-h p{margin:0;color:var(--ink2);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.wu{background:var(--surface);border:1px solid var(--ring);border-top:4px solid var(--bad);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.wu.am{border-top-color:var(--warn)}.wu.az{border-top-color:var(--blue)}
+.wu h4{margin:0 0 6px;font:700 14px var(--fd);display:flex;justify-content:space-between}
+.wu li{font-size:13px;padding:5px 0;border-top:1px solid var(--line);list-style:none}
+.wu ul{margin:0;padding:0}.wu li span{color:var(--ink3)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:820px){.g2{grid-template-columns:1fr}}
+.barra{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;font-size:13.5px;padding:4px 0}
+.barra .tr{height:12px;background:var(--page);border-radius:6px;overflow:hidden}.barra .tr i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.k5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media (max-width:820px){.k5{grid-template-columns:repeat(2,1fr)}}
+.k5 div{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.k5 b{display:block;font:700 24px/1.1 var(--fd)}.k5 span{font-size:12.5px;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:12px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+dialog{border:1px solid var(--ring);border-radius:16px;padding:20px;max-width:420px;width:calc(100% - 32px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,30,.5)}
+dialog label{display:block;font:600 13px var(--fb);margin:10px 0 4px}
+dialog input,dialog select{width:100%;font:15px var(--fb);padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--page);color:var(--ink)}
+.hist{font-size:13px;color:var(--ink2)}.hist li{padding:4px 0;border-top:1px solid var(--line);list-style:none}.hist ul{margin:0;padding:0}
+.vazio{color:var(--ink3);font-size:14px;padding:10px 0}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="../../index.html"><i>D</i>Dennis R. F.</a>
+<nav><a href="../../gestao-de-vagas.html">Sobre o produto</a><a href="../../index.html#solucoes">Soluções</a></nav>
+</div></header>
+<div class="dbar"><div class="wrap"><span><b>Demonstração</b> com empresas, pessoas e valores fictícios. Nada é salvo: recarregue para recomeçar.</span><span>Hoje na simulação: seg, 30/11/2026</span></div></div>
+<main class="wrap">
+<h1 style="font-size:clamp(26px,4vw,36px);margin-top:28px">Gestão de Vagas</h1>
+<p style="color:var(--ink2);margin:6px 0 0;max-width:72ch">Duas telas sobre a mesma base: a consultora mantém as vagas dela em dia com um clique, e a gestão vê a regional inteira no roteiro da reunião diária. Mude uma vaga na tela da consultora e veja o painel da gestão mudar junto.</p>
+<div class="tabs" role="tablist">
+<button role="tab" data-t="cons" aria-selected="true">Tela da consultora</button>
+<button role="tab" data-t="gest" aria-selected="false">Painel da gestão</button>
+<label style="font-size:13.5px;color:var(--ink2);margin-left:6px">Ver como <select id="verComo"></select></label>
+</div>
+<div id="view"></div>
+<div class="box" style="margin-top:18px"><h3>Histórico desta sessão <small>toda alteração fica registrada</small></h3><div class="hist"><ul id="hist"><li>Nenhuma alteração ainda.</li></ul></div></div>
+</main>
+<dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
+<footer class="rodape"><div class="wrap"><span>Dennis R. F. · Curitiba/PR</span><span>Protótipo autoral, dados fictícios. Versão 2.0, nov/2026</span></div></footer>
+<script>
+(function(){
+"use strict";
+var HOJE=new Date(2026,10,30),FER=["2026-11-02","2026-11-15","2026-11-20"];
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function util(d){var w=d.getDay();return w>0&&w<6&&FER.indexOf(iso(d))<0}
+function du(a,b){var n=0,d=new Date(a);while(d<b){d.setDate(d.getDate()+1);if(util(d))n++}return n}
+function addDu(a,n){var d=new Date(a);while(n>0){d.setDate(d.getDate()+1);if(util(d))n--}return d}
+function subDu(n){var d=new Date(HOJE);while(n>0){d.setDate(d.getDate()-1);if(util(d))n--}return d}
+function br(d){return d?String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0"):"—"}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var CONS=["Ana S.","Bia L.","Carol M.","Duda R."];
+var CLI=["Metalúrgica Alfa","Atacado Beta","Logística Gama","Clínica Delta","Têxtil Ômega","Varejo Sigma","Alimentos Kappa"];
+var FUN=[["Auxiliar de produção","Light Industrial"],["Operador de empilhadeira","Retail/Logística"],["Assistente administrativo","Office"],["Técnico de manutenção","Téc. Industrial"],["Conferente","Retail/Logística"],["Analista de RH","Office"],["Eletricista industrial","Téc. Industrial"],["Repositor","Retail/Logística"],["Recepcionista","Office"],["Soldador","Light Industrial"]];
+var CID=["Curitiba","São José dos Pinhais","Araucária","Pinhais","Colombo"];
+var ETAPAS=["Briefing","Captação","Triagem e entrevistas","Montando a short list"];
+var s=7;function rnd(){s=(s*16807)%2147483647;return(s-1)/2147483646}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+var V=[],nid=100,H=[];
+function nova(o){o.id="VG-"+(++nid);V.push(o);return o}
+for(var i=0;i<44;i++){var f=pick(FUN),mod=pick(["CLT","CLT","TT","RS"]),ab=subDu(Math.floor(rnd()*(i%9?24:40))+1),qj=1+Math.floor(rnd()*4);
+ var v={cons:CONS[i%4],cli:pick(CLI),fun:f[0],esp:f[1],cid:pick(CID),mod:mod,qj:qj,qr:rnd()<.2?qj+(rnd()<.5?-1:1):null,sal:1800+Math.round(rnd()*30)*100,taxa:mod==="RS"?80+Math.round(rnd()*10):null,ab:ab,prazo:addDu(ab,10),st:"Aberto",et:pick(ETAPAS),sl:null,pp:"",ppd:null,cong:0,desde:null,orig:null};
+ var r=rnd();
+ if(r<.30){v.sl=addDu(ab,Math.min(du(ab,HOJE),3+Math.floor(rnd()*14)));v.st="On hold";v.et="Short list enviada";v.desde=v.sl;v.pp="Cobrar o retorno do cliente";v.ppd=addDu(v.sl,3)}
+ else if(r<.40){v.sl=addDu(ab,Math.min(du(ab,HOJE),5+Math.floor(rnd()*8)));v.st="Em admissão";v.et="Short list enviada";v.pp="Acompanhar exames admissionais";v.ppd=addDu(HOJE,2)}
+ else if(r<.47){v.st="Congelado";v.desde=subDu(2+Math.floor(rnd()*8));v.pp="Aguardar posição do cliente";v.ppd=addDu(HOJE,3)}
+ else if(r<.62){v.sl=addDu(ab,Math.min(du(ab,HOJE),4+Math.floor(rnd()*10)));v.st="Fechado";v.et="Short list enviada";v.fech=subDu(Math.floor(rnd()*20))}
+ else{v.pp=pick(["Agendar entrevistas","Divulgar em novas fontes","Enviar perfis para validação","Alinhar salário com o gestor"]);v.ppd=rnd()<.15?subDu(1+Math.floor(rnd()*4)):(rnd()<.1?null:addDu(HOJE,Math.floor(rnd()*4)))}
+ nova(v)}
+var rp=V.filter(function(v){return v.st==="Aberto"})[2];rp.st="Reprocesso";rp.orig="VG-099";rp.motivo="Aprovado recusou a proposta";
+var VER="Gestão";
+function sla(v){return v.sl?du(v.ab,v.sl)-v.cong:du(v.ab,HOJE)-v.cong}
+function ativa(v){return["Aberto","Reprocesso","On hold","Congelado","Em admissão"].indexOf(v.st)>=0}
+function semEnt(v){return(v.st==="Aberto"||v.st==="Reprocesso")}
+function ppAtras(v){return ativa(v)&&v.st!=="Em admissão"&&(!v.ppd||v.ppd<HOJE)}
+function faixa(v){if(v.sl&&v.st!=="Congelado")return"sl";var t=v.st==="Congelado"?du(v.desde,HOJE):sla(v);return v.st==="Congelado"?(t>=5?"cr":"at"):t>=30?"cr":t>=10?"at":""}
+function precisa(v){return ativa(v)&&(ppAtras(v)||(semEnt(v)&&sla(v)>=30)||(v.st==="On hold"&&du(v.desde,HOJE)>=5)||(v.st==="Congelado"&&du(v.desde,HOJE)>=5))}
+function minhas(){return V.filter(function(v){return VER==="Gestão"||v.cons===VER})}
+function log(t){H.unshift(br(HOJE)+" · "+(VER==="Gestão"?"Gestão":VER)+": "+t);document.getElementById("hist").innerHTML=H.slice(0,12).map(function(x){return"<li>"+esc(x)+"</li>"}).join("")}
+function toast(m){document.querySelectorAll(".toast").forEach(function(x){x.remove()});var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+var aba="cons",filtro="acao";
+function linha(v){var fx=faixa(v),t=v.st==="Congelado"||v.st==="On hold"?du(v.desde,HOJE):sla(v),et=[];
+ if(ppAtras(v))et.push('<span class="etq">'+(v.ppd?"próximo passo atrasado":"sem próximo passo")+'</span>');
+ if(semEnt(v)&&v.prazo<HOJE)et.push('<span class="etq">prazo da short list vencido</span>');
+ if(v.st==="On hold"&&t>=5)et.push('<span class="etq">cliente sem retorno há '+t+' dias úteis</span>');
+ if(v.mod==="RS"&&!v.taxa)et.push('<span class="etq am">RS sem taxa</span>');
+ if(v.qr!=null)et.push('<span class="etq st">JP '+v.qj+' → real '+v.qr+' ('+(v.qr>v.qj?"+":"")+(v.qr-v.qj)+')</span>');
+ if(v.st==="Reprocesso")et.push('<span class="etq st">reprocesso de '+v.orig+'</span>');
+ var b="";
+ if(semEnt(v))b='<button class="b p" data-a="sl" data-id="'+v.id+'">Short List enviada</button><button class="b" data-a="up" data-id="'+v.id+'">Atualizar</button>';
+ else if(v.st==="On hold")b='<button class="b g" data-a="adm" data-id="'+v.id+'">Em admissão</button><button class="b" data-a="up" data-id="'+v.id+'">Atualizar</button><button class="b r" data-a="rep" data-id="'+v.id+'">Reprocesso</button>';
+ else if(v.st==="Em admissão")b='<button class="b g" data-a="fech" data-id="'+v.id+'">Fechado</button><button class="b" data-a="canc" data-id="'+v.id+'">Cancelado</button><button class="b r" data-a="rep" data-id="'+v.id+'">Reprocesso</button>';
+ else if(v.st==="Congelado")b='<button class="b p" data-a="ret" data-id="'+v.id+'">Retomar</button><button class="b" data-a="canc" data-id="'+v.id+'">Cancelado</button>';
+ return '<div class="vg '+fx+'"><span class="tempo" title="dias úteis">'+t+'</span><div><b>'+esc(v.fun)+' · '+esc(v.cli)+'</b><div class="meta">'+v.id+' · '+esc(v.cid)+' · '+v.mod+' · '+(v.qr||v.qj)+' pos. · '+v.st+(v.st==="Aberto"||v.st==="Reprocesso"?' · '+v.et:'')+(VER==="Gestão"?' · '+v.cons:'')+'</div>'+(v.pp?'<div class="pp'+(ppAtras(v)?' late':'')+'">Próximo passo: '+esc(v.pp)+' · '+br(v.ppd)+'</div>':(ativa(v)&&v.st!=="Em admissão"?'<div class="pp late">Sem próximo passo</div>':''))+et.join("")+'</div><div class="bt">'+b+'</div></div>'}
+function vCons(){var M=minhas(),A=M.filter(ativa);
+ var R=[["acao","Precisam de ação",A.filter(precisa),"vm"],["sem","Em andamento sem entrega",A.filter(semEnt)],["hold","Aguardando o cliente",A.filter(function(v){return v.st==="On hold"})],["cong","Congeladas",A.filter(function(v){return v.st==="Congelado"})],["adm","Em admissão",A.filter(function(v){return v.st==="Em admissão"})]];
+ var sel=R.filter(function(r){return r[0]===filtro})[0],L=sel?sel[2]:A;
+ L=L.slice().sort(function(a,b){return(precisa(b)-precisa(a))||(sla(b)-sla(a))});
+ return '<div class="res">'+R.map(function(r){return'<button data-f="'+r[0]+'" aria-pressed="'+(r[0]===filtro)+'" class="'+(r[3]&&r[2].length?r[3]:"")+'"><b>'+r[2].length+'</b><span>'+r[1]+'</span></button>'}).join("")+'</div>'+
+ '<div class="box"><h3>'+(VER==="Gestão"?"Controle de Vagas · todas as consultoras":"Controle de Vagas · "+VER)+' <small>'+(sel?sel[1]+": "+L.length+" vagas · clique de novo no quadro para ver todas as ativas":A.length+" vagas ativas")+'</small></h3>'+
+ '<div style="margin-bottom:6px"><button class="b p" data-a="nova">+ Nova vaga</button></div>'+(L.length?L.map(linha).join(""):'<p class="vazio">Nada aqui. Tudo em dia.</p>')+'</div>'}
+function wu(t,L,cls,fmt){return'<div class="wu '+(cls||"")+'"><h4>'+t+'<span>'+L.length+'</span></h4><ul>'+(L.length?L.slice(0,5).map(function(v){return'<li>'+esc(v.fun)+' · '+esc(v.cli)+'<br><span>'+v.cons+' · '+fmt(v)+'</span></li>'}).join(""):'<li><span>Nenhuma vaga</span></li>')+'</ul></div>'}
+function vGest(){var M=minhas(),A=M.filter(ativa);
+ var crit=A.filter(function(v){return semEnt(v)&&sla(v)>=30}),pp=A.filter(ppAtras),sr=A.filter(function(v){return v.st==="On hold"&&du(v.desde,HOJE)>=5}),cg=A.filter(function(v){return v.st==="Congelado"&&du(v.desde,HOJE)>=5}),rps=A.filter(function(v){return v.st==="Reprocesso"}),cad=A.filter(function(v){return v.mod==="RS"&&!v.taxa});
+ var porEt=["Briefing","Captação","Triagem e entrevistas","Montando a short list"].map(function(e){return[e,A.filter(function(v){return semEnt(v)&&v.et===e}).length]}).concat([["On hold (aguardando cliente)",A.filter(function(v){return v.st==="On hold"}).length],["Congeladas",A.filter(function(v){return v.st==="Congelado"}).length],["Em admissão",A.filter(function(v){return v.st==="Em admissão"}).length]]);
+ var mx=Math.max.apply(null,porEt.map(function(x){return x[1]}))||1;
+ var esp={};A.filter(semEnt).forEach(function(v){(esp[v.esp]=esp[v.esp]||[]).push(sla(v))});
+ var p30=subDu(21),env=M.filter(function(v){return v.sl&&v.sl>=p30}),fech=M.filter(function(v){return v.st==="Fechado"&&v.fech>=p30});
+ var slaM=env.length?Math.round(env.reduce(function(a,v){return a+sla(v)},0)/env.length*10)/10:0;
+ var rpN=M.filter(function(v){return v.st==="Reprocesso"}).length,adm=M.filter(function(v){return v.st==="Em admissão"||(v.st==="Fechado"&&v.fech>=p30)}).length;
+ var prev=A.reduce(function(a,v){var q=v.qr||v.qj;return a+v.sal*q+(v.taxa?v.sal*v.taxa/100*q:0)},0);
+ return '<div class="blocos"><section><div class="bl-h"><h2>What\'s up</h2><p>O que precisa de ação hoje. Só exceções, com nome da vaga e da consultora.</p></div><div class="cards">'+
+ wu("Prazo crítico (30+ dias úteis)",crit,"",function(v){return sla(v)+" dias úteis sem entrega"})+
+ wu("Próximo passo atrasado ou faltando",pp,"",function(v){return v.ppd?"era para "+br(v.ppd):"sem data"})+
+ wu("Cliente sem retorno (5+ dias úteis)",sr,"am",function(v){return"short list em "+br(v.sl)})+
+ wu("Congeladas há 5+ dias úteis",cg,"am",function(v){return"desde "+br(v.desde)})+
+ wu("Reprocessos em andamento",rps,"az",function(v){return v.motivo||"reprocesso"})+
+ (cad.length?wu("Cadastro a corrigir",cad,"am",function(){return"RS sem taxa"}):"")+'</div></section>'+
+ '<section><div class="bl-h"><h2>Follow up</h2><p>Onde estamos em cada processo. Situação de hoje.</p></div><div class="g2"><div class="box"><h3>Vagas por etapa</h3>'+porEt.map(function(x){return'<div class="barra"><span>'+x[0]+'</span><span class="tr"><i style="width:'+(x[1]/mx*100)+'%"></i></span><span class="num">'+x[1]+'</span></div>'}).join("")+'</div>'+
+ '<div class="box"><h3>Carteira por consultora</h3><div class="tw"><table class="t"><tr><th>Consultora</th><th class="num">Em andamento</th><th class="num">Posições</th><th class="num">Clientes</th><th class="num">Ação</th></tr>'+CONS.filter(function(c){return VER==="Gestão"||c===VER}).map(function(c){var L=A.filter(function(v){return v.cons===c}),an=L.filter(semEnt);return'<tr><td>'+c+'</td><td class="num">'+an.length+'</td><td class="num">'+an.reduce(function(a,v){return a+(v.qr||v.qj)},0)+'</td><td class="num">'+new Set(L.map(function(v){return v.cli})).size+'</td><td class="num'+(L.filter(precisa).length?' ko':'')+'">'+L.filter(precisa).length+'</td></tr>'}).join("")+'</table></div>'+
+ '<p style="font-size:13px;color:var(--ink2);margin:10px 0 0">Tempo médio sem entrega: '+Object.keys(esp).map(function(k){return k+" "+Math.round(esp[k].reduce(function(a,b){return a+b},0)/esp[k].length)+" d.u."}).join(" · ")+'</p></div></div></section>'+
+ '<section><div class="bl-h"><h2>Close up</h2><p>O que entregamos nos últimos 30 dias.</p></div><div class="k5"><div><b>'+env.length+'</b><span>short lists enviadas</span></div><div><b>'+String(slaM).replace(".",",")+'</b><span>SLA médio (dias úteis)</span></div><div><b>'+adm+'</b><span>admissões</span></div><div><b>'+fech.length+'</b><span>fechadas</span></div><div><b>'+rpN+'</b><span>reprocessos ('+(adm?Math.round(rpN/adm*100):0)+'%)</span></div></div>'+
+ '<p style="font-size:13.5px;color:var(--ink2);margin:12px 0 0">Previsto se as vagas em andamento fecharem como estão hoje: <b style="color:var(--ink)">R$ '+Math.round(prev).toLocaleString("pt-BR")+'</b> em salários e taxas de RS (por posição × posições).</p></section></div>'}
+function render(){document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===aba)});document.getElementById("view").innerHTML=aba==="cons"?vCons():vGest()}
+var vc=document.getElementById("verComo");vc.innerHTML='<option>Gestão</option>'+CONS.map(function(c){return"<option>"+c+"</option>"}).join("");
+vc.addEventListener("change",function(){VER=vc.value;toast(VER==="Gestão"?"Visão da gestão: todas as vagas.":"Vendo como "+VER+": só as vagas dela.");render()});
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b){aba=b.dataset.t;render()}});
+var dlg=document.getElementById("dlg"),df=document.getElementById("dform");
+function abrir(html,ok){df.innerHTML=html+'<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="b" value="x">Cancelar</button><button class="b p" value="ok">Confirmar</button></div>';dlg.onclose=function(){if(dlg.returnValue==="ok")ok()};dlg.returnValue="";dlg.showModal()}
+document.getElementById("view").addEventListener("click",function(e){var fb=e.target.closest("[data-f]");if(fb){filtro=filtro===fb.dataset.f?"":fb.dataset.f;render();return}
+ var t=e.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,v=V.filter(function(x){return x.id===t.dataset.id})[0];
+ if(a==="sl"){v.sl=new Date(HOJE);v.st="On hold";v.et="Short list enviada";v.desde=new Date(HOJE);v.pp="Cobrar o retorno do cliente";v.ppd=addDu(HOJE,3);log(v.id+" short list enviada, SLA "+sla(v)+" dias úteis");toast("Short list enviada. SLA parou em "+sla(v)+" dias úteis e o próximo passo ficou para "+br(v.ppd)+".")}
+ else if(a==="adm"){v.st="Em admissão";v.pp="Acompanhar a admissão";v.ppd=addDu(HOJE,2);log(v.id+" foi para admissão");toast("Vaga em admissão. O trabalho da consultora terminou.")}
+ else if(a==="fech"){v.st="Fechado";v.fech=new Date(HOJE);v.pp="";log(v.id+" fechada");toast("Admissão concluída. A vaga saiu das ativas.")}
+ else if(a==="canc"){v.st="Cancelado";v.pp="";log(v.id+" cancelada pelo cliente");toast("Vaga cancelada. Ela não é excluída: fica em Encerradas.")}
+ else if(a==="ret"){var dias=du(v.desde,HOJE);v.cong+=dias;v.st="Aberto";v.et="Briefing";v.prazo=addDu(HOJE,10);v.pp="Confirmar o novo alinhamento com o gestor";v.ppd=addDu(HOJE,1);log(v.id+" retomada; "+dias+" dias congelada fora do SLA");toast("Vaga retomada. Os "+dias+" dias congelada ficaram fora do SLA.")}
+ else if(a==="up"){abrir('<h3 style="margin:0 0 4px">Atualizar '+v.id+'</h3><label>Etapa</label><select id="uE">'+ETAPAS.map(function(x){return"<option"+(x===v.et?" selected":"")+">"+x+"</option>"}).join("")+'</select><label>Próximo passo</label><input id="uP" value="'+esc(v.pp||"Agendar entrevistas")+'"><label>Data</label><select id="uD"><option value="0">hoje</option><option value="1">amanhã</option><option value="3" selected>+3 dias úteis</option><option value="5">+1 semana</option></select>',function(){if(semEnt(v))v.et=document.getElementById("uE").value;v.pp=document.getElementById("uP").value||"Atualizar";v.ppd=addDu(HOJE,+document.getElementById("uD").value);log(v.id+" atualizada: "+v.pp+" até "+br(v.ppd));toast("Atualizada. Se estava em Precisam de ação, já saiu de lá.");render()});return}
+ else if(a==="rep"){abrir('<h3 style="margin:0 0 4px">Reprocesso de '+v.id+'</h3><p style="font-size:14px;color:var(--ink2);margin:0">A vaga original fica Fechada e nasce uma vaga nova ligada a ela, com SLA a partir de hoje.</p><label>Motivo</label><select id="rM"><option>Aprovado desistiu</option><option>Recusou a proposta</option><option>Recebeu contraproposta</option><option>Cliente não aprovou a short list</option><option>Outro</option></select><label>Novo prazo da short list</label><select id="rP"><option value="5">+5 dias úteis</option><option value="10" selected>+10 dias úteis</option><option value="15">+15 dias úteis</option></select>',function(){var m=document.getElementById("rM").value;v.st="Fechado";v.fech=null;v.pp="";var n=nova(Object.assign({},v,{st:"Reprocesso",et:"Captação",ab:new Date(HOJE),prazo:addDu(HOJE,+document.getElementById("rP").value),sl:null,desde:null,cong:0,orig:v.id,motivo:m,pp:"Acionar finalistas de reserva",ppd:addDu(HOJE,1)}));log(v.id+" reprocessada ("+m+") e nasceu "+n.id);toast("Reprocesso criado: "+n.id+". O motivo entra no Close up.");render()});return}
+ else if(a==="nova"){abrir('<h3 style="margin:0 0 4px">Nova vaga</h3><label>Cliente</label><input id="nC" value="METALURGICA ALFA"><label>Função</label><input id="nF" value="Auxiliar de produção"><label>Modalidade</label><select id="nM"><option>CLT</option><option>TT</option><option>RS</option></select><label>Posições (JP)</label><input id="nQ" type="number" value="2" min="1"><label>Prazo da short list</label><select id="nP"><option value="5">+5 dias úteis</option><option value="10" selected>+10 dias úteis</option><option value="15">+15 dias úteis</option></select>',function(){var c=document.getElementById("nC").value.trim(),norm=function(x){return x.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()};var ex=CLI.filter(function(x){return norm(x)===norm(c)})[0];
+  var n=nova({cons:VER==="Gestão"?CONS[0]:VER,cli:ex||c,fun:document.getElementById("nF").value||"Função",esp:"Light Industrial",cid:"Curitiba",mod:document.getElementById("nM").value,qj:+document.getElementById("nQ").value||1,qr:null,sal:2400,taxa:null,ab:new Date(HOJE),prazo:addDu(HOJE,+document.getElementById("nP").value),st:"Aberto",et:"Briefing",sl:null,pp:"Briefing com o gestor",ppd:addDu(HOJE,1),cong:0,desde:null});
+  log(n.id+" cadastrada para "+n.cli);toast((ex&&ex!==c?'Cliente "'+c+'" já existe como "'+ex+'": usei esse nome. ':'')+n.id+" cadastrada, prazo "+br(n.prazo)+(n.mod==="RS"?". Falta a taxa do RS.":"."));filtro="";render()});return}
+ render()});
+render();
+})();
+</script>
+</body>
+</html>
