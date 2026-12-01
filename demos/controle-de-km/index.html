@@ -52,13 +52,15 @@
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../../index.html"><i>D</i>Dennis R. F.</a>
 <nav><a href="../../controle-de-km.html">Sobre o produto</a><a href="../../index.html#solucoes">Soluções</a></nav>
 </div></header>
 <div class="dbar"><div class="wrap"><span><b>Demonstração</b> com placas, nomes e quilometragens fictícios. Nada é salvo: recarregue a página para recomeçar.</span><span id="relogio"></span></div></div>
-<main class="wrap">
-<h1 style="font-size:clamp(26px,4vw,36px);margin-top:28px">Controle de KM</h1>
+<main class="wrap" id="conteudo">
+<div class="demo-acoes"><a class="voltar claro" href="../../controle-de-km.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar para Controle de KM</a><button type="button" class="btn-tour" data-tour><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5h.01"/></svg>Ver tour</button></div>
+<h1 style="font-size:clamp(26px,4vw,36px);margin-top:14px">Controle de KM</h1>
 <p style="color:var(--ink2);margin:6px 0 0;max-width:70ch">Comece pelo celular do motorista: registre uma saída ou chegada e veja o painel reagir. Depois aprove ou recuse os pedidos de ajuste como gestor.</p>
 <div class="tabs" role="tablist">
 <button role="tab" data-t="motorista" aria-selected="true">1. Celular do motorista</button>
@@ -68,7 +70,7 @@
 </div>
 <div id="view"></div>
 </main>
-<footer class="rodape"><div class="wrap"><span>Dennis R. F. · Curitiba/PR</span><span>Protótipo autoral, dados fictícios. Versão 2.0, nov/2026</span></div></footer>
+<footer class="rodape"><div class="wrap"><span>Dennis R. F. · Curitiba/PR</span><span>Protótipo autoral, dados fictícios. Versão 2.2, dez/2026</span></div></footer>
 <script>
 (function(){
 "use strict";
@@ -184,6 +186,22 @@ document.getElementById("view").addEventListener("click",function(e){var t=e.tar
 document.getElementById("view").addEventListener("change",function(e){if(e.target.id==="fAl"){filtroAl=e.target.value;render()}if(e.target.id==="fm")F.mot=e.target.value;if(e.target.id==="fk")F.km=e.target.value;});
 render();
 })();
+</script>
+<script src="../../tour.js"></script>
+<script>
+(function(){function aba(t){var b=document.querySelector('.tabs [data-t="'+t+'"]');if(b&&b.getAttribute("aria-selected")!=="true")b.click()}
+Tour.config({id:"km",passos:[
+{titulo:"Bem-vindo ao Controle de KM",texto:"Em um minuto você vê o caminho completo: o motorista registra a saída e a chegada no celular, e o gestor confere tudo num painel. Use as setas do teclado ou os botões para avançar."},
+{alvo:".dbar",titulo:"Tudo aqui é simulado",texto:"Placas, nomes e quilometragens são fictícios. O relógio da simulação avança quando você registra jornadas. Recarregue a página para recomeçar."},
+{alvo:".tabs",titulo:"Quatro visões da mesma base",texto:"Motorista, painel do gestor, pedidos de ajuste e a lista de jornadas. Os números nas abas mostram o que está esperando por você.",antes:function(){aba("motorista")}},
+{alvo:".cel",titulo:"O celular do motorista",texto:"É este formulário que abre ao ler o QR code colado no painel do veículo. O app sabe sozinho se é uma saída ou uma chegada."},
+{alvo:".cel .qr",titulo:"Escolha a placa",texto:"Na vida real, o QR code já traz a placa. Aqui, toque em qualquer uma para simular a leitura."},
+{alvo:"#fk",titulo:"KM do painel",texto:"O motorista digita o KM que aparece no painel. O app compara com o último registro da placa e avisa se o número parece errado."},
+{alvo:"#env",titulo:"Enviar",texto:"Um toque e a jornada entra no controle, com data, hora e foto do painel. Se errar, o motorista pede ajuste: nunca apaga o original."},
+{alvo:".k4",titulo:"O painel do gestor",texto:"Jornadas do mês, KM considerado, jornadas com alerta e veículos em rota agora. O KM só conta quando passa por todas as regras.",antes:function(){aba("painel")}},
+{alvo:".g2 .box",titulo:"Alertas a revisar",texto:"Regressão de KM, salto acima da média, velocidade impossível, envio duplicado, falta de foto. Use o filtro para ver um tipo de cada vez."},
+{alvo:"#view .box",titulo:"Pedidos de ajuste",texto:"O motorista explica o erro e anexa a foto. O gestor aprova ou recusa, e tudo fica na trilha de auditoria.",antes:function(){aba("ajustes")}},
+{titulo:"Agora é com você",texto:"Comece pelo celular do motorista: registre uma saída e depois a chegada da mesma placa. Volte ao painel e veja os números mudarem. O tour fica no botão Ver tour.",antes:function(){aba("motorista")},fim:"Começar"}]});})();
 </script>
 </body>
 </html>

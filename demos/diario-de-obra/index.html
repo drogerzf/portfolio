@@ -17,8 +17,14 @@ body{background:var(--page)}
 .sinal{font:600 11px var(--fb);border-radius:99px;padding:3px 8px;background:#1f7a3a;color:#fff;border:0;cursor:pointer}
 .top .sinal{font:600 11px var(--fb);padding:4px 9px;flex:0 0 auto}
 .sinal.off,.top .sinal.off{background:#b23b3b}
-.demo-aviso{font-size:11.5px;background:var(--accent-soft);color:var(--ink);padding:6px 14px}
-.demo-aviso a{color:var(--accent-ink)}
+.demo-aviso{font-size:12px;background:var(--accent-soft);color:var(--ink);padding:8px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.av-acoes{display:flex;gap:6px}
+.av-bt{display:inline-flex;align-items:center;gap:5px;font:600 12.5px var(--fb);min-height:32px;padding:6px 12px;border-radius:99px;border:1px solid var(--accent);background:var(--surface);color:var(--accent-ink);text-decoration:none;cursor:pointer}
+.av-bt.forte{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-ink)}
+.av-bt svg{width:14px;height:14px}
+.top #voltar{min-width:40px;min-height:40px;margin:-6px 0 -6px -8px;padding:0;border-radius:10px;display:grid;place-items:center;font-size:26px}
+.top #voltar[hidden]{display:none}
+.top #voltar:hover{background:rgba(255,255,255,.12)}
 .cont{padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;flex:1;align-content:start}
 .c{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow)}
 .c h3{font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
@@ -75,7 +81,7 @@ canvas{width:100%;height:150px;border:1px dashed var(--ink3);border-radius:10px;
 <body>
 <div class="app">
 <div class="top"><button id="voltar" aria-label="Voltar" hidden>‹</button><div style="flex:1;min-width:0"><b id="tt">Diário de Obra</b><br><small id="st">Obras em andamento</small></div><button class="sinal" id="sinal" title="Simular queda de sinal">com sinal</button></div>
-<div class="demo-aviso">Demonstração com obras, pessoas e clima fictícios. Nada é salvo. <a href="../../diario-de-obra.html" target="_top">Sobre o produto</a></div>
+<div class="demo-aviso"><span>Demonstração com dados fictícios. Nada é salvo.</span><span class="av-acoes"><button type="button" class="av-bt" data-tour>Ver tour</button><a class="av-bt forte" id="sobreProd" href="../../diario-de-obra.html" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Sobre o produto</a></span></div>
 <div class="cont" id="v"></div>
 </div>
 <script>
@@ -162,6 +168,24 @@ document.getElementById("sinal").onclick=function(){online=!online;this.textCont
  if(online&&fila.length){var q=fila.shift();ob=q.ob;D=q.D;assin=q.assin;salvar();toast("Sinal voltou: a fila subiu sozinha.");tela="pdf";render()}else toast(online?"Sinal de volta.":"Simulando queda de sinal no canteiro.")};
 render();
 })();
+</script>
+<script src="../../tour.js"></script>
+<script>
+(function(){var dentro=false;try{dentro=window.self!==window.top}catch(e){dentro=true}if(dentro)document.getElementById("sobreProd").hidden=true;
+function inicio(){var v=document.getElementById("voltar");if(v&&!v.hidden)v.click()}
+function abrir(){if(!document.querySelector(".tabs2")){inicio();var o=document.querySelector('.obra[data-o="0"]');if(o)o.click()}var b=document.querySelector('.tabs2 [data-ab="lancar"]');if(b&&b.getAttribute("aria-selected")!=="true")b.click()}
+Tour.config({id:"diario",aoFechar:function(){window.scrollTo(0,0)},passos:[
+{titulo:"Bem-vindo ao Diário de Obra",texto:"É o app do mestre de obras: em poucos minutos no fim do dia, ele lança presença, frentes, ocorrências e materiais, assina com o dedo e gera o PDF.",antes:inicio},
+{alvo:"#sinal",titulo:"Funciona sem sinal",texto:"Toque aqui para simular a queda do sinal. O diário vai para a fila do celular e sobe sozinho quando a conexão voltar."},
+{alvo:".c",titulo:"Clima do dia",texto:"Previsão por período e o real de ontem. O app usa a chance de chuva para avisar sobre frentes sensíveis."},
+{alvo:".obra",titulo:"Suas obras",texto:"Cada cartão mostra o avanço real contra o previsto. Toque numa obra para abrir o diário de hoje."},
+{alvo:".alertac",titulo:"Alerta automático",texto:"Chuva acima do limite e uma frente sensível a chuva programada para hoje: o app pede para confirmar com o engenheiro antes de começar.",antes:abrir},
+{alvo:".tabs2",titulo:"Lançar, conferir, planejar",texto:"Lançar é o dia a dia. Lançados mostra o que já entrou no diário. Cronograma mostra as frentes pela regra 50/50."},
+{alvo:".chips",titulo:"Presença em um toque",texto:"Toque em quem veio. Quem está de folga pela escala aparece marcado, para não lançar por engano."},
+{alvo:".fr",titulo:"Frentes do dia",texto:"Para cada frente, diga se terminou, continua ou não deu. É isso que atualiza o cronograma quando o diário é assinado."},
+{alvo:'[data-ins="mat"]',titulo:"Inserir no diário",texto:"Cada bloco tem o seu botão Inserir. Material que chega incompleto vira ocorrência automaticamente, para cobrar o fornecedor."},
+{alvo:".cont > .go",titulo:"Conferir e assinar",texto:"No fim, confira os itens, assine com o dedo e gere o PDF numerado, salvo no Drive da obra."},
+{titulo:"Agora é com você",texto:"Marque a presença, diga como foram as frentes, insira e assine. O tour fica no botão Ver tour, no topo.",fim:"Começar"}]});})();
 </script>
 </body>
 </html>

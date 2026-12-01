@@ -60,13 +60,15 @@ dialog input,dialog select{width:100%;font:15px var(--fb);padding:9px 11px;borde
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topbar"><div class="wrap">
 <a class="brand" href="../../index.html"><i>D</i>Dennis R. F.</a>
 <nav><a href="../../gestao-de-vagas.html">Sobre o produto</a><a href="../../index.html#solucoes">Soluções</a></nav>
 </div></header>
 <div class="dbar"><div class="wrap"><span><b>Demonstração</b> com empresas, pessoas e valores fictícios. Nada é salvo: recarregue para recomeçar.</span><span>Hoje na simulação: seg, 30/11/2026</span></div></div>
-<main class="wrap">
-<h1 style="font-size:clamp(26px,4vw,36px);margin-top:28px">Gestão de Vagas</h1>
+<main class="wrap" id="conteudo">
+<div class="demo-acoes"><a class="voltar claro" href="../../gestao-de-vagas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar para Gestão de Vagas</a><button type="button" class="btn-tour" data-tour><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5h.01"/></svg>Ver tour</button></div>
+<h1 style="font-size:clamp(26px,4vw,36px);margin-top:14px">Gestão de Vagas</h1>
 <p style="color:var(--ink2);margin:6px 0 0;max-width:72ch">Duas telas sobre a mesma base: a consultora mantém as vagas dela em dia com um clique, e a gestão vê a regional inteira no roteiro da reunião diária. Mude uma vaga na tela da consultora e veja o painel da gestão mudar junto.</p>
 <div class="tabs" role="tablist">
 <button role="tab" data-t="cons" aria-selected="true">Tela da consultora</button>
@@ -77,7 +79,7 @@ dialog input,dialog select{width:100%;font:15px var(--fb);padding:9px 11px;borde
 <div class="box" style="margin-top:18px"><h3>Histórico desta sessão <small>toda alteração fica registrada</small></h3><div class="hist"><ul id="hist"><li>Nenhuma alteração ainda.</li></ul></div></div>
 </main>
 <dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
-<footer class="rodape"><div class="wrap"><span>Dennis R. F. · Curitiba/PR</span><span>Protótipo autoral, dados fictícios. Versão 2.0, nov/2026</span></div></footer>
+<footer class="rodape"><div class="wrap"><span>Dennis R. F. · Curitiba/PR</span><span>Protótipo autoral, dados fictícios. Versão 2.2, dez/2026</span></div></footer>
 <script>
 (function(){
 "use strict";
@@ -182,6 +184,23 @@ document.getElementById("view").addEventListener("click",function(e){var fb=e.ta
  render()});
 render();
 })();
+</script>
+<script src="../../tour.js"></script>
+<script>
+(function(){function aba(t){var b=document.querySelector('.tabs [data-t="'+t+'"]');if(b&&b.getAttribute("aria-selected")!=="true")b.click()}
+Tour.config({id:"vagas",passos:[
+{titulo:"Bem-vindo à Gestão de Vagas",texto:"Duas telas sobre a mesma base: a consultora mantém as vagas em dia com um clique, e a gestão vê a regional inteira no roteiro da reunião diária."},
+{alvo:".tabs",titulo:"Duas telas, um só dado",texto:"Mude uma vaga na tela da consultora e o painel da gestão muda junto. Não existe planilha paralela.",antes:function(){aba("cons")}},
+{alvo:function(){var s=document.getElementById("verComo");return s&&s.closest("label")},titulo:"Ver como",texto:"Troque a pessoa para ver a carteira de cada consultora, ou a regional inteira como gestão."},
+{alvo:".res",titulo:"O que pede atenção",texto:"Cada quadro é um filtro. Comece por Precisam de ação: são as vagas com prazo vencido ou sem próximo passo."},
+{alvo:".vg",titulo:"Uma vaga por linha",texto:"O número à esquerda é o tempo em dias úteis. A cor da faixa mostra a urgência e as etiquetas explicam o motivo."},
+{alvo:".vg .bt",titulo:"Um clique muda a etapa",texto:"Short list enviada, admissão, fechamento, reprocesso. Os botões mudam conforme a situação da vaga."},
+{alvo:'[data-a="nova"]',titulo:"Nova vaga",texto:"O cadastro já pede o que a gestão precisa: cliente, modalidade, quantidade e prazo."},
+{alvo:".blocos section",titulo:"What's up",texto:"O painel da gestão segue o roteiro da reunião diária. Primeiro, só as exceções, com nome da vaga e da consultora.",antes:function(){aba("gest")}},
+{alvo:".blocos section:nth-of-type(2)",titulo:"Follow up",texto:"Onde está cada processo hoje: vagas por etapa e a carteira de cada consultora."},
+{alvo:".blocos section:nth-of-type(3)",titulo:"Close up",texto:"Os números do período: short lists enviadas, prazo médio, admissões e reprocessos."},
+{alvo:"#hist",titulo:"Histórico da sessão",texto:"Toda alteração fica registrada com data e autor. Ninguém perde o fio da vaga."},
+{titulo:"Agora é com você",texto:"Volte à tela da consultora, envie uma short list e confira o painel da gestão. O tour fica no botão Ver tour.",antes:function(){aba("cons")},fim:"Começar"}]});})();
 </script>
 </body>
 </html>
