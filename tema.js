@@ -27,5 +27,10 @@
     b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){var h=document.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},400)});
     if("IntersectionObserver" in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;b.classList.toggle("on",v);b.tabIndex=v?0:-1}).observe(fim);
   }
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-copiar]");if(!b)return;
+    var t=b.getAttribute("data-copiar"),ok=function(){b.classList.add("ok");var a=b.getAttribute("aria-label");b.setAttribute("aria-label","Número copiado");b.title="Número copiado";
+      var m=document.createElement("div");m.className="toast-copia";m.setAttribute("role","status");m.textContent="Número copiado: "+t;document.body.appendChild(m);
+      setTimeout(function(){m.remove();b.classList.remove("ok");b.setAttribute("aria-label",a);b.title=a},2200)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){prompt("Copie o número:",t)});else prompt("Copie o número:",t)});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){montar();topo()});else{montar();topo()}
 })();

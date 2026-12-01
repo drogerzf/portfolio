@@ -266,3 +266,39 @@ dialog.leitor::backdrop{background:rgba(8,18,30,.6);backdrop-filter:blur(3px)}
 .topo.on{opacity:1;transform:none;pointer-events:auto}
 @media (max-width:480px){.topo{right:12px;bottom:12px}}
 section[id],[id="solucoes"]{scroll-margin-top:68px}
+/* projetos até 80 m² */
+.vitrines{gap:18px}
+.item .mini.foto{background:#eef3f6}
+.item .mini.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%}
+.proj-capa figure{margin:0;background:#eef3f6;border:1px solid var(--ring);border-radius:16px;overflow:hidden}
+.proj-capa img{display:block;width:100%;height:auto}
+.proj-capa figcaption{font-size:13px;color:#566273;padding:8px 14px;background:#fff;border-top:1px solid #e3e8ee}
+.pranchas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.prancha{display:flex;flex-direction:column;gap:0;padding:0;border:1px solid var(--ring);border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in;text-align:left;font:inherit;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+.prancha:hover{border-color:var(--accent);transform:translateY(-1px)}
+.prancha img{display:block;width:100%;aspect-ratio:1.414;object-fit:cover;background:#fff}
+.prancha span{display:flex;gap:8px;align-items:baseline;padding:9px 12px;font-size:14px;font-weight:600}
+.prancha span b{font:700 12px var(--fd);color:var(--accent-ink)}
+.t-proj{width:100%;border-collapse:collapse;font-size:14.5px}
+.t-proj td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+.t-proj tr:first-child td{border-top:0}
+.t-proj td:last-child{text-align:right;color:var(--ink2);padding-left:12px}
+.feat.feat2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:640px){.feat.feat2{grid-template-columns:1fr}}
+dialog.visor{width:min(1280px,calc(100% - 16px))}
+.visor-tit{font:700 15px var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.visor .leitor-top{gap:6px}
+.visor-corpo{padding:10px;background:#fff;display:flex;justify-content:center}
+.visor-corpo img{display:block;max-width:100%;max-height:calc(100dvh - 110px);width:auto;height:auto;cursor:zoom-in}
+.visor.zoom .visor-corpo{display:block}
+.visor.zoom .visor-corpo img{max-width:none;max-height:none;width:2339px;cursor:zoom-out}
+#visorZoom[aria-pressed="true"]{background:var(--navy);color:#fff}
+/* contato */
+.zap{display:inline-flex;gap:6px}
+.zap .btn svg{width:17px;height:17px}
+.zap a.btn svg{color:#1f9d55}
+.btn.copiar{padding:11px 12px;cursor:pointer}
+.btn.copiar.ok{border-color:#1f9d55;color:#1f9d55}
+.toast-copia{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:12px;font-size:14px;box-shadow:0 10px 28px rgba(8,18,30,.28)}
+.proj-capa img{aspect-ratio:16/9;object-fit:contain;background:#eef3f6}
+.toast-copia{bottom:84px}
