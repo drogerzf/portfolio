@@ -18,5 +18,14 @@
     btn.addEventListener("click",function(){var v=atual()==="dark"?"light":"dark";gravar(v);aplicar(v)});
     alvo.appendChild(btn);atualizarBotao();
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",montar);else montar();
+  function topo(){
+    var dentro=false;try{dentro=window.self!==window.top}catch(e){dentro=true}
+    var fim=document.getElementById("contato");if(dentro||!fim)return;
+    var b=document.createElement("button");b.type="button";b.className="topo";b.setAttribute("aria-label","Voltar ao topo da página");
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Voltar ao topo';
+    b.tabIndex=-1;document.body.appendChild(b);
+    b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){var h=document.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}},400)});
+    if("IntersectionObserver" in window)new IntersectionObserver(function(es){var v=es[0].isIntersecting;b.classList.toggle("on",v);b.tabIndex=v?0:-1}).observe(fim);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){montar();topo()});else{montar();topo()}
 })();
