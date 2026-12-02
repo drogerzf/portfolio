@@ -302,3 +302,5 @@ dialog.visor{width:min(1280px,calc(100% - 16px))}
 .toast-copia{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:12px;font-size:14px;box-shadow:0 10px 28px rgba(8,18,30,.28)}
 .proj-capa img{aspect-ratio:16/9;object-fit:contain;background:#eef3f6}
 .toast-copia{bottom:84px}
+.visor-leg{margin:0;padding:8px 14px 12px;font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line)}
+.visor.zoom .visor-corpo img{width:auto;max-width:none}
