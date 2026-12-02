@@ -34,7 +34,7 @@ function ir(n){if(n<0||n>=C.passos.length)return;i=n;var p=C.passos[i];
   el.pts.innerHTML=C.passos.map(function(_,k){return '<i class="'+(k===i?"on":"")+'"></i>'}).join("");
   el.ant.hidden=i===0;el.pula.hidden=i===C.passos.length-1;
   el.prox.textContent=i===C.passos.length-1?(p.fim||"Começar a usar"):"Próximo";
-  posicionar();el.prox.focus({preventScroll:true});},p.antes?60:0)}
+  posicionar();el.prox.focus({preventScroll:true});},p.antes?150:0)}
 function posicionar(){if(!ativo)return;var vw=innerWidth,vh=innerHeight,pad=6,b=el.bal;
  if(!alvoAtual||!alvoAtual.getClientRects().length){el.luz.className="tour-luz centro";el.seta.style.display="none";
   b.style.left=Math.max(12,(vw-b.offsetWidth)/2)+"px";b.style.top=Math.max(12,(vh-b.offsetHeight)/2)+"px";return}
