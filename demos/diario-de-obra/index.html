@@ -76,6 +76,19 @@ canvas{width:100%;height:150px;border:1px dashed var(--ink3);border-radius:10px;
 .pdf .sec{font:700 11.5px Inter,Arial;text-transform:uppercase;letter-spacing:.05em;color:#0f2a44;margin-top:8px}
 .pdf img{height:60px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:20;max-width:calc(100% - 32px)}
+.tabs2{grid-template-columns:repeat(4,1fr)}
+.tabs2 button{font-size:12px;padding:9px 2px}
+h3.sub{font:700 14px var(--fd);margin:4px 2px -4px;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.lk{font:600 12.5px var(--fb);border:1px solid var(--line);background:var(--page);color:var(--ink);border-radius:99px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.atal{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.aus{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.aus select{font:13px var(--fb);padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.oc{display:grid;gap:4px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.oc .lin{display:flex;justify-content:space-between;gap:8px}
+textarea.f.erro{border-color:var(--bad);background:var(--bad-soft)}
+.ct{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.it{align-items:center}
 </style>
 </head>
 <body>
@@ -87,54 +100,88 @@ canvas{width:100%;height:150px;border:1px dashed var(--ink3);border-radius:10px;
 <script>
 (function(){
 "use strict";
-var HOJE="30/11/2026 (seg)";
+var HOJE="30/11/2026 (seg)",USU={nome:"Marcos",perfil:"Mestre de obras"};
 var OBRAS=[
-{cod:"OB-021",nome:"Residencial Ipê",bairro:"Portão, Curitiba",feito:46,prev:52,etapas:["Alvenaria","Instalações elétricas"],nDiario:57,
- equipe:[["João (mestre)",""],["Paulo","Alvenaria"],["Rafael","Alvenaria"],["Sérgio","Instalações elétricas"],["Tiago","Instalações elétricas"],["Vitor","Alvenaria"]],folga:"Vitor",
- frentes:[{s:"Alvenaria 2º pavimento",e:"Alvenaria",st:"atrasado",chuva:false,p:60},{s:"Eletrodutos 1º pavimento",e:"Instalações elétricas",st:"hoje",chuva:false,p:30},{s:"Contrapiso térreo",e:"Revestimentos",st:"hoje",chuva:false,p:0},{s:"Impermeabilização da laje",e:"Cobertura",st:"próximos",chuva:true,p:0}]},
-{cod:"OB-024",nome:"Casa Araucária",bairro:"Santa Felicidade, Curitiba",feito:18,prev:15,etapas:["Fundação"],nDiario:12,
- equipe:[["Marcos (mestre)",""],["Luan","Fundação"],["Ênio","Fundação"]],folga:"",
- frentes:[{s:"Baldrame",e:"Fundação",st:"hoje",chuva:true,p:40},{s:"Impermeabilização do baldrame",e:"Fundação",st:"próximos",chuva:true,p:0}]},
-{cod:"OB-019",nome:"Sobrado Jacarandá",bairro:"Boa Vista, Curitiba",feito:100,prev:100,etapas:[],nDiario:131,pos:true,equipe:[],frentes:[]}];
+{cod:"OB-021",nome:"Residencial Ipê",bairro:"Portão, Curitiba",feito:46,prev:52,etapas:["Alvenaria","Instalações elétricas"],nDiario:57,diarioHoje:false,
+ rt:"Eng. Helena (RT)",tit:"João",apoio:"Marcos",
+ equipe:[["João (mestre)",""],["Paulo","Alvenaria"],["Rafael","Alvenaria"],["Sérgio","Instalações elétricas"],["Tiago","Instalações elétricas"],["Vitor","Alvenaria"]],folga:"Vitor",ultimo:[0,1,2,3,4],
+ parceiros:[["Elétrica Faísca (parceiro)","Instalações elétricas","até 18/12"]],conflito:"Sérgio também está escalado na OB-024 de 01 a 05/12",
+ contatos:[["Eng. Helena","Responsável técnica"],["Elétrica Faísca","Parceiro"],["Depósito Exemplo","Fornecedor"]],
+ prox:[["Contrapiso térreo","hoje"],["Impermeabilização da laje","03/12 · sensível a chuva"],["Reboco interno","08/12"]],
+ frentes:[{s:"Alvenaria 2º pavimento",e:"Alvenaria",st:"atrasado",chuva:false,p:60},{s:"Eletrodutos 1º pavimento",e:"Instalações elétricas",st:"hoje",chuva:false,p:30},{s:"Contrapiso térreo",e:"Revestimentos",st:"hoje",chuva:false,p:0},{s:"Impermeabilização da laje",e:"Cobertura",st:"próximos",chuva:true,p:0}],
+ ocs:[{t:"Qualidade",d:"Fissura na viga V12 do 1º pavimento",dir:"Engenheiro",abre:"27/11",st:"Encaminhada"},{t:"Suprimento",d:"Areia média veio parcial: faltam 2 m³",dir:"",abre:"29/11",st:"Aberta"}]},
+{cod:"OB-024",nome:"Casa Araucária",bairro:"Santa Felicidade, Curitiba",feito:18,prev:15,etapas:["Fundação"],nDiario:12,diarioHoje:false,
+ rt:"Eng. Helena (RT)",tit:"Marcos",apoio:"",
+ equipe:[["Marcos (mestre)",""],["Luan","Fundação"],["Ênio","Fundação"],["Sérgio","Fundação"]],folga:"",ultimo:[0,1,2],
+ parceiros:[],conflito:"Sérgio também está escalado na OB-021 de 01 a 05/12",
+ contatos:[["Eng. Helena","Responsável técnica"],["Concreteira Exemplo","Fornecedor"]],
+ prox:[["Baldrame","hoje · sensível a chuva"],["Impermeabilização do baldrame","04/12"]],
+ frentes:[{s:"Baldrame",e:"Fundação",st:"hoje",chuva:true,p:40},{s:"Impermeabilização do baldrame",e:"Fundação",st:"próximos",chuva:true,p:0}],
+ ocs:[{t:"Pedido do RT",d:"Enviar foto da armadura do baldrame antes da concretagem",dir:"Mestre (você)",abre:"30/11",st:"Encaminhada",prazo:"hoje 16h"}]},
+{cod:"OB-019",nome:"Sobrado Jacarandá",bairro:"Boa Vista, Curitiba",feito:100,prev:100,etapas:[],nDiario:131,pos:true,equipe:[],frentes:[],ocs:[]}];
 var CLIMA={per:[["Manhã","17°","10%"],["Tarde","24°","70%"],["Noite","19°","40%"],["Ontem","real 21°","2 mm"]],sem:[["ter","22°","20%"],["qua","25°","10%"],["qui","23°","60%"],["sex","20°","80%"],["sáb","19°","30%"],["dom","21°","10%"],["seg","24°","20%"]]};
-var tela="inicio",ob=null,aba="lancar",D=null,online=true,fila=[],assin=null;
+var tela="inicio",ob=null,aba="lancar",D=null,online=true,fila=[],assin=null,fOc="abertas",visto=null;
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function toast(m){document.querySelectorAll(".toast").forEach(function(x){x.remove()});var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2800)}
-function novoDia(o){return{pres:{},cond:{},oc:[],mat:[],vis:[],itens:[]}}
+function toast(m){document.querySelectorAll(".toast").forEach(function(x){x.remove()});var t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
+function novoDia(o){var p={};if(o.folga)o.equipe.forEach(function(e,i){if(e[0]===o.folga)p[i]="folga"});return{pres:p,mot:{},cond:{},oc:[],mat:[],vis:[],itens:[],just:""}}
 function top(t,s,back){document.getElementById("tt").textContent=t;document.getElementById("st").textContent=s;document.getElementById("voltar").hidden=!back}
-function vInicio(){top("Diário de Obra","Obras · "+HOJE,false);
- return '<div class="c"><h3>Tempo hoje em Curitiba <small>previsão + real de ontem</small></h3><div class="tempo">'+CLIMA.per.map(function(p){return'<div>'+p[0]+'<b>'+p[1]+'</b>'+p[2]+'</div>'}).join("")+'</div></div>'+
- OBRAS.map(function(o,i){var d=o.feito-o.prev;return'<div class="c obra" data-o="'+i+'"><div class="nm"><b>'+o.nome+'</b>'+(o.pos?'<span class="pill b">pós-obra</span>':d<0?'<span class="pill r">'+d+' pp</span>':'<span class="pill g">+'+d+' pp</span>')+'</div><div class="mut">'+o.cod+' · '+o.bairro+'</div><div class="prog"><i style="width:'+o.feito+'%"></i><u style="left:'+o.prev+'%"></u></div><div class="mut">'+o.feito+'% feito · '+o.prev+'% previsto'+(o.etapas.length?' · em execução: '+o.etapas.join(", "):' · garantias e chamados')+'</div></div>'}).join("")+
+function abertas(o){return o.ocs.filter(function(x){return x.st!=="Resolvida"})}
+function vInicio(){top("Diário de Obra","Bom dia, "+USU.nome+" · "+USU.perfil,false);
+ var pend=[];OBRAS.forEach(function(o,i){if(o.pos)return;if(!o.diarioHoje)pend.push('<div class="it"><span><b>'+o.cod+'</b> · diário de hoje ainda não lançado</span><button class="lk" data-o="'+i+'">Abrir</button></div>');
+  o.ocs.forEach(function(x){if(x.st!=="Resolvida"&&x.dir==="Mestre (você)")pend.push('<div class="it"><span><b>'+o.cod+'</b> · '+esc(x.t)+': '+esc(x.d)+(x.prazo?' <span class="pill r">até '+x.prazo+'</span>':'')+'</span><button class="lk" data-o="'+i+'" data-irab="ocs">Responder</button></div>')});
+  if(o.conflito&&i===0)pend.push('<div class="it"><span><b>⛔ Conflito de equipe</b> · '+esc(o.conflito)+'</span><button class="lk" data-o="'+i+'" data-irab="obra">Ver</button></div>')});
+ return '<div class="c" id="agora"><h3>Para você agora <small>'+pend.length+' itens</small></h3>'+(pend.join("")||'<p class="mut" style="margin:0">Tudo em dia.</p>')+'</div>'+
+ '<div class="c"><h3>Tempo hoje em Curitiba <small>previsão + real de ontem</small></h3><div class="tempo">'+CLIMA.per.map(function(p){return'<div>'+p[0]+'<b>'+p[1]+'</b>'+p[2]+'</div>'}).join("")+'</div></div>'+
+ '<h3 class="sub">Canteiro do dia</h3>'+
+ OBRAS.map(function(o,i){var d=o.feito-o.prev,na=abertas(o).length;return'<div class="c obra" data-o="'+i+'"><div class="nm"><b>'+o.nome+'</b>'+(o.pos?'<span class="pill b">pós-obra</span>':d<0?'<span class="pill r">'+d+' pp</span>':'<span class="pill g">+'+d+' pp</span>')+'</div><div class="mut">'+o.cod+' · '+o.bairro+'</div><div class="prog"><i style="width:'+o.feito+'%"></i><u style="left:'+o.prev+'%"></u></div><div class="mut">'+o.feito+'% feito · '+o.prev+'% previsto'+(o.etapas.length?' · em execução: '+o.etapas.join(", "):' · garantias e chamados')+'</div>'+(o.pos?'':'<div class="tags">'+(o.diarioHoje?'<span class="pill g">diário de hoje ok</span>':'<span class="pill a">sem diário hoje</span>')+(na?'<span class="pill r">'+na+' ocorrência'+(na>1?'s':'')+'</span>':'')+(o.conflito?'<span class="pill r">conflito de equipe</span>':'')+'</div>')+'</div>'}).join("")+
  '<p class="mut" style="text-align:center">Toque numa obra para abrir o diário de hoje.</p>'}
 function vObra(){top(ob.nome,ob.cod+" · diário nº "+(ob.nDiario+1)+" · "+HOJE,true);
  if(ob.pos)return'<div class="c"><h3>Pós-obra</h3><p class="mut" style="margin:0">Obra entregue. Aqui ficam as garantias por sistema, os chamados do cliente com prazo e a manutenção preventiva. Nesta demonstração, o fluxo completo está nas duas obras em andamento.</p></div>';
- var sens=ob.frentes.filter(function(f){return f.chuva&&f.st==="hoje"});
+ var sens=ob.frentes.filter(function(f){return f.chuva&&f.st==="hoje"}),na=abertas(ob).length;
  var h='<div class="c"><h3>Tempo hoje <small>8h às 20h</small></h3><div class="tempo">'+CLIMA.per.map(function(p){return'<div>'+p[0]+'<b>'+p[1]+'</b>'+p[2]+'</div>'}).join("")+'</div><div class="sem" style="margin-top:8px">'+CLIMA.sem.map(function(p){return'<div>'+p[0]+'<b>'+p[1]+'</b>'+p[2]+'</div>'}).join("")+'</div></div>'+
  (sens.length?'<div class="alertac"><b>Chuva acima do limite à tarde (70%).</b> '+sens.map(function(f){return esc(f.s)}).join(", ")+' é sensível a chuva: confirme com o engenheiro antes de começar.</div>':'')+
- '<div class="tabs2" role="tablist"><button data-ab="lancar" aria-selected="'+(aba==="lancar")+'">Lançar</button><button data-ab="lancados" aria-selected="'+(aba==="lancados")+'">Lançados ('+D.itens.length+')</button><button data-ab="crono" aria-selected="'+(aba==="crono")+'">Cronograma</button></div>';
- if(aba==="crono")return h+vCrono();if(aba==="lancados")return h+vLanc();return h+vLancar();}
-function vCrono(){return'<div class="c"><h3>Cronograma e frentes <small>regra 50/50</small></h3>'+ob.frentes.map(function(f){return'<div class="it"><span>'+esc(f.s)+'<br><span class="mut">'+f.e+'</span></span><span style="text-align:right">'+(f.st==="atrasado"?'<span class="pill r">atrasado</span>':f.st==="hoje"?'<span class="pill a">hoje</span>':f.st==="concluído"?'<span class="pill g">concluído</span>':'<span class="pill b">próx. 7 dias</span>')+'<br><span class="mut">'+f.p+'%</span></span></div>'}).join("")+'<p class="mut" style="margin:8px 0 0">Lançou a frente no diário assinado = começou (50%). Marcou Terminou = 100% e data real de fim.</p></div>'}
-function vLancar(){var falta=[];if(!Object.keys(D.pres).length)falta.push("presença");if(ob.frentes.some(function(f,i){return(f.st!=="próximos"&&f.st!=="concluído")&&!D.cond[i]}))falta.push("frentes do dia");
+ '<div class="tabs2" role="tablist"><button data-ab="lancar" aria-selected="'+(aba==="lancar")+'">Lançar</button><button data-ab="lancados" aria-selected="'+(aba==="lancados")+'">Lançados ('+D.itens.length+')</button><button data-ab="ocs" aria-selected="'+(aba==="ocs")+'">Ocorrências'+(na?' ('+na+')':'')+'</button><button data-ab="obra" aria-selected="'+(aba==="obra")+'">Obra</button></div>';
+ if(aba==="obra")return h+vCad();if(aba==="ocs")return h+vOcs();if(aba==="lancados")return h+vLanc();return h+vLancar();}
+function vCad(){return'<div class="c"><h3>Responsáveis <small>linha do tempo</small></h3><div class="it"><span>Mestre titular</span><b>'+esc(ob.tit)+'</b></div>'+(ob.apoio?'<div class="it"><span>Mestre de apoio</span><b>'+esc(ob.apoio)+'</b></div>':'')+'<div class="it"><span>Responsável técnico</span><b>'+esc(ob.rt)+'</b></div>'+(ob.apoio?'<p class="mut" style="margin:6px 0 0">Diário fechado pelo apoio vai primeiro para o titular conferir.</p>':'')+'</div>'+
+ (ob.conflito?'<div class="alertac" style="border-color:var(--bad);background:var(--bad-soft)"><b>⛔ Conflito de equipe própria.</b> '+esc(ob.conflito)+'. O titular e o RT das duas obras recebem um e-mail. Ajuste a entrada e a saída ou tire a pessoa de uma das obras.</div>':'')+
+ '<div class="c"><h3>Equipe e parceiros <small>do cadastro único</small></h3>'+ob.equipe.map(function(p){return'<div class="it"><span>'+esc(p[0])+'</span><span class="mut">'+(p[1]||"mestre")+'</span></div>'}).join("")+ob.parceiros.map(function(p){return'<div class="it"><span>'+esc(p[0])+'</span><span class="mut">'+p[1]+' · '+p[2]+'</span></div>'}).join("")+'<p class="mut" style="margin:6px 0 0">Só o administrador cadastra. O mestre escolhe da lista ou toca em Pedir cadastro.</p></div>'+
+ '<div class="c"><h3>Contatos da obra</h3>'+ob.contatos.map(function(c){return'<div class="it"><span>'+esc(c[0])+'<br><span class="mut">'+c[1]+'</span></span><span class="ct"><button class="lk" data-ct="Ligar">Ligar</button><button class="lk" data-ct="WhatsApp">WhatsApp</button><button class="lk" data-ct="E-mail">E-mail</button></span></div>'}).join("")+'</div>'+
+ '<div class="c"><h3>Linha do tempo <small>próximas etapas</small></h3>'+ob.prox.map(function(p){return'<div class="it"><span>'+esc(p[0])+'</span><span class="mut">'+p[1]+'</span></div>'}).join("")+'</div>'+
+ '<div class="c"><h3>Cronograma e frentes <small>regra 50/50</small></h3>'+ob.frentes.map(function(f){return'<div class="it"><span>'+esc(f.s)+'<br><span class="mut">'+f.e+'</span></span><span style="text-align:right">'+(f.st==="atrasado"?'<span class="pill r">atrasado</span>':f.st==="hoje"?'<span class="pill a">hoje</span>':f.st==="concluído"?'<span class="pill g">concluído</span>':'<span class="pill b">próx. 7 dias</span>')+'<br><span class="mut">'+f.p+'%</span></span></div>'}).join("")+'<p class="mut" style="margin:8px 0 0">Lançou a frente no diário assinado = começou (50%). Marcou Terminou = 100% e data real de fim.</p></div>'}
+function vOcs(){var L=ob.ocs.filter(function(x){return fOc==="todas"||(fOc==="abertas"?x.st!=="Resolvida":x.st==="Resolvida")});
+ return'<div class="c"><h3>Ocorrências da obra <small>só resolve com a ação escrita</small></h3><div class="seg" style="grid-template-columns:repeat(3,1fr);margin-bottom:6px">'+[["abertas","Em aberto"],["resolvidas","Resolvidas"],["todas","Todas"]].map(function(x){return'<button data-foc="'+x[0]+'" aria-pressed="'+(fOc===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>'+
+ (L.length?L.map(function(x){var k=ob.ocs.indexOf(x);return'<div class="oc"><div class="lin"><b>'+esc(x.t)+'</b><span class="pill '+(x.st==="Resolvida"?"g":x.st==="Encaminhada"?"b":"a")+'">'+x.st+'</span></div><div>'+esc(x.d)+'</div><div class="mut">aberta em '+x.abre+(x.dir?' · direcionada a '+esc(x.dir):'')+(x.prazo?' · prazo '+x.prazo:'')+'</div>'+
+  (x.st==="Resolvida"?'<div class="mut">Ação: '+esc(x.acao)+' · SLA '+x.sla+'</div>':'<textarea class="f acao" id="ac'+k+'" rows="2" placeholder="Ação realizada (obrigatória para resolver)"></textarea><button class="ins" data-res="'+k+'">✓ Resolvido</button>')+'</div>'}).join(""):'<p class="mut" style="margin:0">Nada aqui.</p>')+'</div>'}
+function vLancar(){var falta=[];if(!Object.keys(D.pres).some(function(k){return D.pres[k]===true}))falta.push("presença");if(ob.frentes.some(function(f,i){return(f.st!=="próximos"&&f.st!=="concluído")&&!D.cond[i]}))falta.push("frentes do dia");
+ var aus=ob.equipe.map(function(p,i){return i}).filter(function(i){return D.pres[i]!==true&&D.pres[i]!=="folga"&&Object.keys(D.pres).some(function(k){return D.pres[k]===true})});
  return(falta.length?'<div class="alertac" style="border-color:var(--blue);background:var(--blue-soft)"><b>Falta conferir hoje:</b> '+falta.join(" e ")+'.</div>':'')+
- '<div class="c"><h3>Presença <small>toque em quem veio</small></h3><div class="chips">'+ob.equipe.map(function(p,i){var f=p[0]===ob.folga;return'<button data-pr="'+i+'" aria-pressed="'+(!!D.pres[i])+'"'+(f?' class="folga" title="folga da escala"':'')+'>'+esc(p[0])+'</button>'}).join("")+'</div>'+(ob.folga?'<p class="mut" style="margin:6px 0 0">'+ob.folga+' está de folga pela escala e já vem apontado.</p>':'')+'<button class="ins" data-ins="pres">Inserir presença</button></div>'+
+ '<div class="c" id="cPres"><h3>Presença <small>quem está no período da obra</small></h3><div class="atal"><button class="lk" data-todos="1">✓ Todos presentes</button><button class="lk" data-ultimo="1">Igual ao último dia</button></div><div class="chips">'+ob.equipe.map(function(p,i){var f=D.pres[i]==="folga";return'<button data-pr="'+i+'" aria-pressed="'+(D.pres[i]===true)+'"'+(f?' class="folga" title="folga da escala"':'')+'>'+esc(p[0])+'</button>'}).join("")+'</div>'+(ob.folga?'<p class="mut" style="margin:6px 0 0">'+ob.folga+' está de folga pela escala e já vem apontado.</p>':'')+
+ (aus.length?'<div class="aus"><b class="mut">✗ Não veio: informe o motivo</b>'+aus.map(function(i){return'<div class="it"><span>'+esc(ob.equipe[i][0])+'</span><select data-mot="'+i+'"><option value="">motivo…</option>'+["Atestado","Falta","Folga","Outra obra"].map(function(m){return'<option'+(D.mot[i]===m?' selected':'')+'>'+m+'</option>'}).join("")+'</select></div>'}).join("")+'</div>':'')+'<button class="ins" data-ins="pres">Inserir presença</button></div>'+
  '<div class="c"><h3>Frentes do dia <small>deu para trabalhar?</small></h3>'+ob.frentes.map(function(f,i){if(f.st==="próximos"||f.st==="concluído")return"";return'<div class="fr"><div class="lin"><span><b>'+esc(f.s)+'</b><br><span class="mut">'+f.e+(f.chuva?' · sensível a chuva':'')+'</span></span>'+(f.st==="atrasado"?'<span class="pill r">atrasado</span>':'')+'</div><div class="seg">'+["Não deu","Continua","Terminou"].map(function(c){return'<button data-fr="'+i+'" data-c="'+c+'" aria-pressed="'+(D.cond[i]===c)+'">'+c+'</button>'}).join("")+'</div></div>'}).join("")+'<button class="ins" data-ins="fr">Inserir frentes</button></div>'+
  '<div class="c"><h3>Ocorrência</h3><label class="f" for="oT">Tipo</label><select class="f" id="oT"><option>Segurança</option><option>Qualidade</option><option>Clima</option><option>Projeto</option><option>Vizinho</option></select><label class="f" for="oD">O que aconteceu</label><input class="f" id="oD" value="Andaime sem guarda-corpo na fachada norte"><label class="f" for="oP">Direcionar a</label><select class="f" id="oP"><option value="">ninguém por enquanto (Aberta)</option><option>Engenheiro</option><option>Técnico de segurança</option></select><p class="mut" style="margin:6px 0 0">Emergência: 192 SAMU · 193 Bombeiros · 190 Polícia</p><button class="ins" data-ins="oc">Inserir ocorrência</button></div>'+
- '<div class="c"><h3>Material recebido</h3><label class="f" for="mF">Fornecedor</label><input class="f" id="mF" value="Depósito Exemplo"><label class="f" for="mI">O que chegou</label><input class="f" id="mI" value="Cimento CP-II 50 kg · 40 sacos"><label class="f" for="mV">Veio tudo?</label><select class="f" id="mV"><option>Sim</option><option>Parcial</option><option>Recusado</option></select><p class="mut" style="margin:6px 0 0">Foto da nota e da mercadoria: reduzida no celular e enviada para a pasta da obra no Drive.</p><button class="ins" data-ins="mat">Inserir material</button></div>'+
+ '<div class="c"><h3>Suprimentos</h3><label class="f" for="mF">Fornecedor</label><input class="f" id="mF" value="Depósito Exemplo"><label class="f" for="mI">O que chegou</label><input class="f" id="mI" value="Cimento CP-II 50 kg · 40 sacos"><label class="f" for="mV">Veio tudo?</label><select class="f" id="mV"><option>Sim</option><option>Parcial</option><option>Recusado</option><option>Não chegou</option></select><p class="mut" style="margin:6px 0 0">Foto da nota e da mercadoria: reduzida no celular e enviada para a pasta da obra no Drive.</p><button class="ins" data-ins="mat">Inserir suprimento</button></div>'+
+ '<div class="c"><h3>Visitas</h3><label class="f" for="vQ">Quem visitou</label><select class="f" id="vQ"><option>Eng. Helena (RT)</option><option>Cliente</option><option>Fiscal da prefeitura</option><option>Outro</option></select><button class="ins" data-ins="vis">Inserir visita</button></div>'+
  '<button class="go" data-ab="lancados">Conferir e assinar</button>'}
-function vLanc(){var it=D.itens;return'<div class="c"><h3>Inserido hoje <small>'+it.length+' itens</small></h3>'+(it.length?it.map(function(x,i){return'<div class="it"><span>'+esc(x)+'</span><button class="sinal" style="background:var(--page);color:var(--ink2)" data-del="'+i+'">excluir</button></div>'}).join(""):'<p class="mut" style="margin:0">Nada inserido. Volte em Lançar.</p>')+'</div>'+
+function resumo(){return"Diário "+ob.cod+" · "+HOJE+"\n"+D.itens.map(function(x){return"• "+x}).join("\n")}
+function vLanc(){var it=D.itens;return'<div class="c"><h3>Inserido hoje <small>'+it.length+' itens</small></h3>'+(it.length?it.map(function(x,i){return'<div class="it"><span>'+esc(x)+'</span><button class="sinal" style="background:var(--page);color:var(--ink2)" data-del="'+i+'">excluir</button></div>'}).join("")+'<button class="lk" id="zap" style="margin-top:8px">Resumo no WhatsApp</button>':'<p class="mut" style="margin:0">Nada inserido. Volte em Lançar ou justifique abaixo.</p>')+'</div>'+
+ (it.length?'':'<div class="c"><h3>Fechar o dia sem lançamento</h3><label class="f" for="just">Justificativa (vai no PDF)</label><textarea class="f" id="just" rows="2" placeholder="Ex.: obra parada por chuva o dia todo">'+esc(D.just)+'</textarea></div>')+
  (fila.length?'<div class="fila"><b>'+fila.length+' diário na fila do celular.</b> Sobe sozinho quando o sinal voltar. Toque em "sem sinal" no topo para simular a volta.</div>':'')+
  '<div class="c"><h3>Assinatura <small>com o dedo</small></h3><canvas id="cv" width="600" height="220"></canvas><div style="display:flex;justify-content:space-between;margin-top:6px"><span class="mut">Mestre de obras</span><a href="#" id="limpa" class="mut">limpar</a></div></div>'+
  '<button class="go" id="gerar">Assinar e gerar PDF</button>'}
-function vPdf(){top("Diário nº "+(ob.nDiario+1),ob.nome+" · PDF A4 salvo no Drive",true);var cod="DO-"+ob.cod.slice(3)+"-"+(ob.nDiario+1)+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
- var pres=ob.equipe.filter(function(p,i){return D.pres[i]}),fr=ob.frentes.map(function(f,i){return[f,D.cond[i]]}).filter(function(x){return x[1]});
+function vPdf(){top("Diário nº "+(ob.nDiario+1),ob.nome+" · PDF A4 salvo no Drive",true);var cod=D.cod||(D.cod="DO-"+ob.cod.slice(3)+"-"+(ob.nDiario+1)+"-"+Math.random().toString(36).slice(2,7).toUpperCase());
+ var pres=ob.equipe.filter(function(p,i){return D.pres[i]===true}),aus=ob.equipe.map(function(p,i){return[p,D.mot[i]]}).filter(function(x){return x[1]}),fr=ob.frentes.map(function(f,i){return[f,D.cond[i]]}).filter(function(x){return x[1]});
+ var ocs=ob.ocs.filter(function(x){return x.st!=="Resolvida"||x.resHoje});
+ var eng=visto==="assinado"?'<b>Visto</b> · Eng. Helena · 30/11/2026 18:20':visto==="devolvido"?'<b style="color:#b23b3b">Devolvido</b>: "Detalhar a condição do contrapiso". O mestre corrige com motivo e a versão assinada vai para o histórico.':visto==="comentado"?'Comentário no histórico: "Ok, acompanhar a fissura". Continua pendente.':'pendente: e-mail do fim do dia (18h) com o link de assinatura';
  return'<div class="pdf"><div class="hd"><div><h4>Diário de Obra nº '+(ob.nDiario+1)+'</h4>'+ob.nome+' · '+ob.cod+'<br>'+ob.bairro+'</div><div style="text-align:right">30/11/2026<br>Manhã 17° (10%) · Tarde 24° (70%)</div></div>'+
- '<div class="sec">Equipe ('+pres.length+')</div><table><tr><th>Pessoa</th><th>Etapa</th></tr>'+pres.map(function(p){return'<tr><td>'+esc(p[0])+'</td><td>'+(p[1]||"apontamento")+'</td></tr>'}).join("")+(ob.folga?'<tr><td>'+ob.folga+'</td><td>folga da escala</td></tr>':'')+'</table>'+
+ (D.just?'<div class="sec">Dia sem lançamento</div><table><tr><td>Justificativa: '+esc(D.just)+'</td></tr></table>':'')+
+ '<div class="sec">Equipe ('+pres.length+')</div><table><tr><th>Pessoa</th><th>Etapa</th></tr>'+pres.map(function(p){return'<tr><td>'+esc(p[0])+'</td><td>'+(p[1]||"apontamento")+'</td></tr>'}).join("")+(ob.folga?'<tr><td>'+ob.folga+'</td><td>folga da escala</td></tr>':'')+aus.map(function(x){return'<tr><td>'+esc(x[0][0])+'</td><td>não veio · '+x[1]+'</td></tr>'}).join("")+'</table>'+
  '<div class="sec">Frentes</div><table><tr><th>Serviço</th><th>Condição</th></tr>'+(fr.length?fr.map(function(x){return'<tr><td>'+esc(x[0].s)+'</td><td>'+x[1]+'</td></tr>'}).join(""):'<tr><td colspan="2">Sem frentes lançadas</td></tr>')+'</table>'+
- '<div class="sec">Ocorrências</div><table>'+(D.oc.length?D.oc.map(function(o){return'<tr><td>'+esc(o)+'</td></tr>'}).join(""):'<tr><td>Nenhuma</td></tr>')+'</table>'+
- '<div class="sec">Materiais</div><table>'+(D.mat.length?D.mat.map(function(o){return'<tr><td>'+esc(o)+'</td></tr>'}).join(""):'<tr><td>Nenhum</td></tr>')+'</table>'+
- '<div class="sec">Assinaturas</div><table><tr><td>'+(assin?'<img src="'+assin+'" alt="assinatura">':'')+'<br>Mestre de obras · 30/11/2026 17:42</td><td style="color:#777">Engenheiro responsável<br>pendente: e-mail de sexta às 17h com o link de assinatura</td></tr></table>'+
+ '<div class="sec">Ocorrências (novas, sem resolver e resolvidas no dia)</div><table><tr><th>Ocorrência</th><th>Situação</th></tr>'+(ocs.length?ocs.map(function(o){return'<tr><td>'+esc(o.t+": "+o.d)+'</td><td>'+o.st+(o.sla?' · SLA '+o.sla:'')+'</td></tr>'}).join(""):'<tr><td colspan="2">Nenhuma</td></tr>')+'</table>'+
+ '<div class="sec">Suprimentos e visitas</div><table>'+(D.mat.length||D.vis.length?D.mat.concat(D.vis).map(function(o){return'<tr><td>'+esc(o)+'</td></tr>'}).join(""):'<tr><td>Nenhum</td></tr>')+'</table>'+
+ '<div class="sec">Assinaturas</div><table><tr><td>'+(assin?'<img src="'+assin+'" alt="assinatura">':'')+'<br>Mestre de obras · 30/11/2026 17:42</td><td style="color:#555">Engenheiro responsável<br>'+eng+'</td></tr></table>'+
  '<div style="font-size:10px;color:#555;border-top:1px solid #ccc;padding-top:4px">Código de verificação '+cod+' · dia travado após assinatura; mudanças só por correção com motivo</div></div>'+
- '<div class="c"><h3>O que o app fez agora</h3><div class="it"><span>Gravou o diário com número sequencial</span><span class="pill g">ok</span></div><div class="it"><span>Atualizou o cronograma pela regra 50/50</span><span class="pill g">'+fr.length+(fr.length===1?' frente':' frentes')+'</span></div><div class="it"><span>Salvou PDF e fotos na pasta da obra</span><span class="pill g">Drive</span></div><div class="it"><span>Visto do engenheiro</span><span class="pill a">sexta 17h</span></div></div>'+
+ '<div class="c" id="cEng"><h3>Simule o engenheiro <small>e-mail das 18h</small></h3><p class="mut" style="margin:0 0 8px">Um e-mail por engenheiro, com os diários pendentes de todas as obras dele. Para cada diário: assinar, devolver ou comentar.</p><div class="seg"><button data-eng="assinado" aria-pressed="'+(visto==="assinado")+'">Assinar</button><button data-eng="devolvido" aria-pressed="'+(visto==="devolvido")+'">Devolver</button><button data-eng="comentado" aria-pressed="'+(visto==="comentado")+'">Comentar</button></div></div>'+
+ '<div class="c"><h3>O que o app fez agora</h3><div class="it"><span>Gravou o diário com número sequencial</span><span class="pill g">ok</span></div><div class="it"><span>Atualizou o cronograma pela regra 50/50</span><span class="pill g">'+fr.length+(fr.length===1?' frente':' frentes')+'</span></div><div class="it"><span>Salvou PDF e fotos na pasta da obra</span><span class="pill g">Drive</span></div><div class="it"><span>Visto do engenheiro</span><span class="pill '+(visto==="assinado"?"g":"a")+'">'+(visto==="assinado"?"assinado":"hoje às 18h")+'</span></div></div>'+
  '<button class="go" id="fim">Voltar às obras</button>'}
 var cv,ctx,des=false,riscou=false;
 function render(){var v=document.getElementById("v");v.innerHTML=tela==="inicio"?vInicio():tela==="obra"?vObra():vPdf();window.scrollTo(0,0);
@@ -142,28 +189,40 @@ function render(){var v=document.getElementById("v");v.innerHTML=tela==="inicio"
   function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
   cv.onpointerdown=function(e){des=true;riscou=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p[0],p[1])};cv.onpointermove=function(e){if(!des)return;var p=pos(e);ctx.lineTo(p[0],p[1]);ctx.stroke()};cv.onpointerup=cv.onpointerleave=function(){des=false}}}
 function inserir(k){
- if(k==="pres"){var n=Object.keys(D.pres).length;if(!n){toast("Toque em quem veio hoje.");return}D.itens=D.itens.filter(function(x){return x.indexOf("Presença")!==0});D.itens.push("Presença: "+n+" pessoas"+(ob.folga?" + 1 folga":""));toast("Presença inserida.")}
+ if(k==="pres"){var n=Object.keys(D.pres).filter(function(i){return D.pres[i]===true}).length;if(!n){toast("Toque em quem veio hoje ou em Todos presentes.");return}
+  var semMot=ob.equipe.map(function(p,i){return i}).filter(function(i){return D.pres[i]!==true&&D.pres[i]!=="folga"&&!D.mot[i]});if(semMot.length){toast("Informe o motivo de quem não veio.");return}
+  D.itens=D.itens.filter(function(x){return x.indexOf("Presença")!==0});var na=Object.keys(D.mot).length;D.itens.push("Presença: "+n+" pessoas"+(ob.folga?" + 1 folga":"")+(na?" · "+na+" não veio":""));toast("Presença inserida.")}
  if(k==="fr"){var c=Object.keys(D.cond);if(!c.length){toast("Marque a condição de cada frente.");return}D.itens=D.itens.filter(function(x){return x.indexOf("Frente")!==0});c.forEach(function(i){D.itens.push("Frente: "+ob.frentes[i].s+" · "+D.cond[i])});toast("Frentes inseridas. O cronograma muda quando o diário for assinado.")}
- if(k==="oc"){var t=document.getElementById("oT").value,d=document.getElementById("oD").value,p=document.getElementById("oP").value;var s=t+": "+d+" · "+(p?"Encaminhada a "+p:"Aberta");D.oc.push(s);D.itens.push("Ocorrência "+s);toast("Ocorrência "+(p?"encaminhada":"aberta")+". O prazo de solução (SLA) começa agora.")}
- if(k==="mat"){var f=document.getElementById("mF").value,i=document.getElementById("mI").value,vv=document.getElementById("mV").value;D.mat.push(f+" · "+i+" · "+(vv==="Sim"?"completo":vv.toLowerCase()));D.itens.push("Material: "+i+(vv==="Sim"?"":" · "+vv.toLowerCase()));
-  if(vv!=="Sim"){var o="Material: "+i+" veio "+vv.toLowerCase()+" · cobrar "+f;D.oc.push(o);D.itens.push("Ocorrência "+o);toast("Entrega "+vv.toLowerCase()+": virou ocorrência do tipo Material para cobrar o fornecedor.")}else toast("Material inserido.")}
+ if(k==="oc"){var t=document.getElementById("oT").value,d=document.getElementById("oD").value,p=document.getElementById("oP").value;ob.ocs.push({t:t,d:d,dir:p,abre:"30/11",st:p?"Encaminhada":"Aberta"});D.itens.push("Ocorrência "+t+": "+d);toast("Ocorrência "+(p?"encaminhada":"aberta")+". Fica no topo até ser resolvida com a ação escrita.")}
+ if(k==="mat"){var f=document.getElementById("mF").value,i=document.getElementById("mI").value,vv=document.getElementById("mV").value;D.mat.push(f+" · "+i+" · "+(vv==="Sim"?"completo":vv.toLowerCase()));D.itens.push("Suprimento: "+i+(vv==="Sim"?"":" · "+vv.toLowerCase()));
+  if(vv!=="Sim"){ob.ocs.push({t:"Suprimento",d:i+" · "+vv.toLowerCase()+": cobrar "+f,dir:"",abre:"30/11",st:"Aberta"});D.itens.push("Ocorrência de suprimento: cobrar "+f);toast(vv+": virou ocorrência de suprimento para cobrar, trocar ou devolver.")}else toast("Suprimento inserido.")}
+ if(k==="vis"){var q=document.getElementById("vQ").value;D.vis.push("Visita: "+q);D.itens.push("Visita: "+q);toast("Visita inserida.")}
  render()}
-function gerar(){if(!D.itens.length){toast("Nada lançado: no app real, fechar o dia vazio pede justificativa.");return}if(!riscou){toast("Assine com o dedo no quadro.");return}
+function gerar(){var j=document.getElementById("just");if(j)D.just=j.value.trim();if(!D.itens.length&&!D.just){toast("Nada lançado: escreva a justificativa para fechar o dia.");return}if(!riscou){toast("Assine com o dedo no quadro.");return}
  assin=cv.toDataURL();
  if(!online){fila.push({ob:ob,D:D,assin:assin});toast("Sem sinal: diário, fotos e assinatura foram para a fila do celular.");render();return}
  salvar();tela="pdf";render()}
-function salvar(){ob.frentes.forEach(function(f,i){var c=D.cond[i];if(c==="Terminou"){f.st="concluído";f.p=100}else if(c==="Continua"||c==="Não deu"){if(f.p<50&&c==="Continua")f.p=50}})}
-document.getElementById("v").addEventListener("click",function(e){var t=e.target.closest("[data-o],[data-ab],[data-pr],[data-fr],[data-ins],[data-del],#gerar,#fim,#limpa");if(!t)return;
- if(t.dataset.o!=null){ob=OBRAS[+t.dataset.o];D=novoDia(ob);aba="lancar";tela="obra";render();return}
+function salvar(){ob.diarioHoje=true;visto=null;ob.frentes.forEach(function(f,i){var c=D.cond[i];if(c==="Terminou"){f.st="concluído";f.p=100}else if(c==="Continua"||c==="Não deu"){if(f.p<50&&c==="Continua")f.p=50}})}
+var v=document.getElementById("v");
+v.addEventListener("change",function(e){var s=e.target.closest("[data-mot]");if(s){if(s.value)D.mot[s.dataset.mot]=s.value;else delete D.mot[s.dataset.mot]}});
+v.addEventListener("click",function(e){var t=e.target.closest("[data-o],[data-ab],[data-pr],[data-fr],[data-ins],[data-del],[data-todos],[data-ultimo],[data-foc],[data-res],[data-ct],[data-eng],#gerar,#fim,#limpa,#zap");if(!t)return;
+ if(t.dataset.o!=null){ob=OBRAS[+t.dataset.o];D=novoDia(ob);aba=t.dataset.irab||"lancar";fOc="abertas";tela="obra";render();return}
  if(t.dataset.ab){aba=t.dataset.ab;render();return}
- if(t.dataset.pr!=null){var i=+t.dataset.pr;if(ob.equipe[i][0]===ob.folga){toast("Folga pela escala. Se veio, toque de novo para lançar.");ob.folga="";render();return}D.pres[i]=!D.pres[i];if(!D.pres[i])delete D.pres[i];render();return}
+ if(t.dataset.todos){ob.equipe.forEach(function(p,i){if(D.pres[i]!=="folga")D.pres[i]=true});D.mot={};render();return}
+ if(t.dataset.ultimo){ob.equipe.forEach(function(p,i){if(D.pres[i]!=="folga"){if(ob.ultimo.indexOf(i)>=0)D.pres[i]=true;else delete D.pres[i]}});render();toast("Mesma equipe do último diário. Ajuste quem faltou.");return}
+ if(t.dataset.pr!=null){var i=+t.dataset.pr;if(D.pres[i]==="folga"){toast("Folga pela escala. Se veio, toque de novo para lançar.");D.pres[i]=true;render();return}if(D.pres[i]===true)delete D.pres[i];else{D.pres[i]=true;delete D.mot[i]}render();return}
  if(t.dataset.fr!=null){D.cond[t.dataset.fr]=t.dataset.c;render();return}
  if(t.dataset.ins){inserir(t.dataset.ins);return}
  if(t.dataset.del!=null){D.itens.splice(+t.dataset.del,1);render();return}
+ if(t.dataset.foc){fOc=t.dataset.foc;render();return}
+ if(t.dataset.res!=null){var k=+t.dataset.res,ta=document.getElementById("ac"+k);if(!ta.value.trim()){ta.classList.add("erro");ta.focus();toast("Escreva a ação realizada para resolver.");return}var o=ob.ocs[k];o.st="Resolvida";o.acao=ta.value.trim();o.resHoje=true;o.sla=o.abre==="30/11"?"no mesmo dia":(o.abre==="29/11"?"1 dia":"3 dias");D.itens.push("Ocorrência resolvida: "+o.d);toast("Resolvida. Data, hora e SLA gravados; entra no PDF do dia.");render();return}
+ if(t.dataset.ct){toast(t.dataset.ct+": no app real, abre direto no celular.");return}
+ if(t.dataset.eng){visto=t.dataset.eng;render();toast(visto==="assinado"?"PDF refeito com as duas assinaturas, visto = Visto.":visto==="devolvido"?"Devolvido com motivo: o mestre corrige e a versão assinada fica no histórico.":"Comentário no histórico do dia. Continua pendente.");return}
+ if(t.id==="zap"){var r=resumo(),ok=function(){toast("Resumo copiado para colar no WhatsApp.")},nao=function(){toast("Não deu para copiar aqui. O resumo aparece no PDF.")};try{navigator.clipboard.writeText(r).then(ok,nao)}catch(x){nao()}return}
  if(t.id==="gerar"){gerar();return}
  if(t.id==="fim"){ob.nDiario++;tela="inicio";render();return}
  if(t.id==="limpa"){e.preventDefault();ctx.clearRect(0,0,cv.width,cv.height);riscou=false}});
-document.getElementById("voltar").onclick=function(){if(tela==="pdf"){ob.nDiario++;tela="inicio"}else tela=tela==="obra"?"inicio":"inicio";render()};
+document.getElementById("voltar").onclick=function(){if(tela==="pdf"){ob.nDiario++;tela="inicio"}else tela="inicio";render()};
 document.getElementById("sinal").onclick=function(){online=!online;this.textContent=online?"com sinal":"sem sinal";this.classList.toggle("off",!online);
  if(online&&fila.length){var q=fila.shift();ob=q.ob;D=q.D;assin=q.assin;salvar();toast("Sinal voltou: a fila subiu sozinha.");tela="pdf";render()}else toast(online?"Sinal de volta.":"Simulando queda de sinal no canteiro.")};
 render();
@@ -174,17 +233,19 @@ render();
 (function(){var dentro=false;try{dentro=window.self!==window.top}catch(e){dentro=true}if(dentro)document.getElementById("sobreProd").hidden=true;
 function inicio(){var v=document.getElementById("voltar");if(v&&!v.hidden)v.click()}
 function abrir(){if(!document.querySelector(".tabs2")){inicio();var o=document.querySelector('.obra[data-o="0"]');if(o)o.click()}var b=document.querySelector('.tabs2 [data-ab="lancar"]');if(b&&b.getAttribute("aria-selected")!=="true")b.click()}
-Tour.config({id:"diario",aoFechar:function(){window.scrollTo(0,0)},passos:[
-{titulo:"Bem-vindo ao Diário de Obra",texto:"É o app do mestre de obras: em poucos minutos no fim do dia, ele lança presença, frentes, ocorrências e materiais, assina com o dedo e gera o PDF.",antes:inicio},
+function aba(n){return function(){abrir();var b=document.querySelector('.tabs2 [data-ab="'+n+'"]');if(b&&b.getAttribute("aria-selected")!=="true")b.click()}}
+Tour.config({id:"diario-v124",aoFechar:function(){window.scrollTo(0,0)},passos:[
+{titulo:"Bem-vindo ao Diário de Obra",texto:"É o app do mestre de obras: em poucos minutos no fim do dia ele lança presença, frentes, ocorrências, suprimentos e visitas, assina e gera o PDF que vai para o engenheiro.",antes:inicio},
+{alvo:"#agora",titulo:"Para você agora",texto:"O app abre pelo que é urgente: diários pendentes, pedidos do responsável técnico e conflitos de equipe entre obras.",antes:inicio},
 {alvo:"#sinal",titulo:"Funciona sem sinal",texto:"Toque aqui para simular a queda do sinal. O diário vai para a fila do celular e sobe sozinho quando a conexão voltar."},
-{alvo:".c",titulo:"Clima do dia",texto:"Previsão por período e o real de ontem. O app usa a chance de chuva para avisar sobre frentes sensíveis."},
-{alvo:".obra",titulo:"Suas obras",texto:"Cada cartão mostra o avanço real contra o previsto. Toque numa obra para abrir o diário de hoje."},
-{alvo:".alertac",titulo:"Alerta automático",texto:"Chuva acima do limite e uma frente sensível a chuva programada para hoje: o app pede para confirmar com o engenheiro antes de começar.",antes:abrir},
-{alvo:".tabs2",titulo:"Lançar, conferir, planejar",texto:"Lançar é o dia a dia. Lançados mostra o que já entrou no diário. Cronograma mostra as frentes pela regra 50/50."},
-{alvo:".chips",titulo:"Presença em um toque",texto:"Toque em quem veio. Quem está de folga pela escala aparece marcado, para não lançar por engano."},
+{alvo:".obra",titulo:"Canteiro do dia",texto:"Cada cartão mostra o avanço real contra o previsto e etiquetas do dia: diário de hoje, ocorrências abertas e conflitos. Toque para abrir."},
+{alvo:".tabs2",titulo:"Quatro abas",texto:"Lançar é o dia a dia. Lançados confere o que entrou. Ocorrências acompanha o que está aberto. Obra reúne responsáveis, equipe, contatos e cronograma.",antes:aba("lancar")},
+{alvo:"#cPres .atal",titulo:"Presença rápida",texto:"Todos presentes ou Igual ao último dia resolvem em um toque. Quem faltou precisa de motivo, e a folga pela escala já vem marcada."},
 {alvo:".fr",titulo:"Frentes do dia",texto:"Para cada frente, diga se terminou, continua ou não deu. É isso que atualiza o cronograma quando o diário é assinado."},
-{alvo:'[data-ins="mat"]',titulo:"Inserir no diário",texto:"Cada bloco tem o seu botão Inserir. Material que chega incompleto vira ocorrência automaticamente, para cobrar o fornecedor."},
-{alvo:".cont > .go",titulo:"Conferir e assinar",texto:"No fim, confira os itens, assine com o dedo e gere o PDF numerado, salvo no Drive da obra."},
+{alvo:'[data-ins="mat"]',titulo:"Suprimentos e visitas",texto:"Material que não chegou ou chegou incompleto vira ocorrência automaticamente. Logo abaixo, as visitas do dia entram no diário."},
+{alvo:".tabs2",titulo:"Ocorrência só fecha com ação",texto:"Na aba Ocorrências, cada item aberto exige a ação tomada para ser resolvido. O app registra o tempo até a solução.",antes:aba("ocs")},
+{alvo:".tabs2",titulo:"A obra num só lugar",texto:"Titular, apoio e responsável técnico, equipe do cadastro único, contatos com Ligar e WhatsApp, linha do tempo e cronograma 50/50.",antes:aba("obra")},
+{alvo:".cont > .go",titulo:"Conferir e assinar",texto:"Confira os itens, copie o resumo para o WhatsApp e assine. Às 18h o engenheiro recebe o PDF por e-mail e pode assinar, devolver ou comentar.",antes:aba("lancar")},
 {titulo:"Agora é com você",texto:"Marque a presença, diga como foram as frentes, insira e assine. O tour fica no botão Ver tour, no topo.",fim:"Começar"}]});})();
 </script>
 </body>
