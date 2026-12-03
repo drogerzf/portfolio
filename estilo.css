@@ -304,3 +304,9 @@ dialog.visor{width:min(1280px,calc(100% - 16px))}
 .toast-copia{bottom:84px}
 .visor-leg{margin:0;padding:8px 14px 12px;font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line)}
 .visor.zoom .visor-corpo img{width:auto;max-width:none}
+/* v2.4: freelas */
+.phero .caso{margin:14px 0 0;font-size:13.5px;color:var(--on-navy2)}
+.telas{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.telas .prancha img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.vitrine.frl{border-top:4px solid #1f9d55}
+.vitrine .mini.foto img.topo-esq{object-position:top left}
