@@ -1,0 +1,110 @@
+{
+  "slug": "equipamentos-e-manutencao",
+  "categoria": "Equipamentos",
+  "nome": "Equipamentos e Manutenção",
+  "titulo": "Controle de equipamentos e manutenção",
+  "resumo_card": "Preventiva pelo horímetro, ordens de serviço com custo e 8 indicadores da frota.",
+  "descricao_meta": "Painel no navegador para a manutenção de uma construtora: equipamentos, ordens de serviço, preventiva pelo horímetro, custos por obra e 8 indicadores, com modo só consulta para a engenharia. Dados fictícios.",
+  "lead": "O gestor de manutenção controla a frota de equipamentos da obra em um lugar só: escavadeiras, caminhões, gruas, rolos e geradores. A preventiva vence pelo horímetro e o painel avisa antes, cada ordem de serviço já sai com custo e horas paradas, e a diretoria vê a disponibilidade da frota sem pedir relatório.",
+  "chips": [
+    ["8 indicadores", "disponibilidade, MTBF, MTTR e custo por hora"],
+    ["11 alertas", "preventiva, peça, falha repetida e locação parada"],
+    ["Só consulta", "modo para engenharia e diretoria"]
+  ],
+  "vende": [
+    ["Para quem", "Construtoras e locadoras com frota própria", "Equipes de manutenção que controlam máquinas, caminhões e geradores em planilhas soltas ou no caderno do mecânico."],
+    ["A dor", "A máquina quebra antes da preventiva", "Horímetro anotado à mão, preventiva esquecida, peça que ninguém cobrou e equipamento alugado parado no pátio gerando custo todo mês."],
+    ["O resultado", "Frota disponível e custo sob controle", "O painel avisa a preventiva antes de vencer, mostra o que está parado e por quê, e aponta o equipamento que já custa caro demais para manter."]
+  ],
+  "fluxo": [
+    ["Gestor de manutenção", [
+      ["", "Registra o horímetro", "a leitura nunca volta para trás"],
+      ["", "Abre e conclui as OS", "peças, horas de mecânico e terceiro"],
+      ["", "Cadastra equipamentos", "com obra, intervalo e valor do bem"]
+    ]],
+    ["Painel", [
+      ["dado", "Calcula horas e custos", "custo da OS e horas paradas na hora"],
+      ["al", "Mostra o que precisa de atenção", "preventiva, peça, falha que se repete"],
+      ["ok", "Fecha os 8 indicadores", "do mês e dos últimos 12 meses"]
+    ]],
+    ["Engenharia e diretoria", [
+      ["", "Consultam em modo só leitura", "sem risco de alterar nada"],
+      ["ok", "Veem o custo por obra", "e baixam para o Excel"]
+    ]]
+  ],
+  "testar": [
+    "No Painel, troque o mês e veja a disponibilidade da frota contra a meta de 95%.",
+    "Em Precisa de atenção, clique no código de um equipamento e abra a ficha com o histórico.",
+    "Em Plano preventivo, abra a OS preventiva de um equipamento vencido e conclua com peças e horas.",
+    "Em Horímetros, tente registrar uma leitura menor que a anterior: o painel não aceita.",
+    "Troque o Perfil para Engenharia e diretoria: os botões de edição somem."
+  ],
+  "destaques": [
+    ["grafico", "8 indicadores", "Disponibilidade contra a meta, custo de manutenção, custo por hora trabalhada, percentual de preventivas, MTBF, MTTR, preventivas vencidas e OS em aberto."],
+    ["relogio", "Preventiva pelo horímetro", "Cada equipamento tem o seu intervalo em horas. O painel avisa quando falta pouco e marca a vencida em vermelho."],
+    ["alerta", "Precisa de atenção", "Falha que se repete, equipamento parado esperando peça, alugado sem uso e manutenção cara demais em relação ao valor do bem."],
+    ["ferramenta", "Ordem de serviço com custo", "Peças, horas de mecânico e serviço terceirizado somados na hora, com as horas paradas de cada OS."],
+    ["ficha", "Ficha do equipamento", "Histórico de OS, leituras e indicadores de cada máquina num só lugar, a um clique do código."],
+    ["cadeado", "Custos por obra, modo consulta e histórico", "Custos por obra e por equipamento para baixar no Excel, modo só consulta para a diretoria e toda alteração registrada."]
+  ],
+  "mostra": "A mesma lógica de controle que aplico em contratos e em obra: o custo de cada ativo, o que está parado e o que precisa de ação, com indicadores de manutenção que a engenharia e a diretoria entendem sem treinamento.",
+  "ferramentas": ["Excel", "HTML e JavaScript", "Dashboards", "Gestão de manutenção", "Indicadores (KPIs)", "Análise de dados"],
+  "contato_titulo": "Sua frota ainda depende do caderno do mecânico?",
+  "guia": {
+    "publico": "gestor de manutenção e diretoria",
+    "para_que_serve": "Painel que abre no navegador para controlar a frota de equipamentos de uma construtora: cadastro, leituras de horímetro, ordens de serviço preventivas e corretivas, custos e indicadores, com um modo só consulta para a engenharia e a diretoria.",
+    "como_comecar": [
+      "Abra o painel no navegador do computador ou do celular. Não precisa instalar nada.",
+      "Em Configurações, informe a jornada diária, a meta de disponibilidade, o custo da hora do mecânico e as obras.",
+      "Cadastre os equipamentos com código, obra, intervalo da preventiva em horas e valor do bem.",
+      "Registre a primeira leitura de horímetro de cada equipamento e faça um backup em Configurações."
+    ],
+    "rotina": [
+      ["Todo dia", "Registre as leituras de horímetro. A leitura nunca pode ser menor que a anterior."],
+      ["Quando quebra", "Abra uma OS corretiva com a falha. Se ficar esperando peça, marque a situação para o painel cobrar."],
+      ["Preventiva", "Em Plano preventivo, abra a OS dos equipamentos vencidos ou perto de vencer e conclua com peças e horas."],
+      ["Fechamento do mês", "Confira os 8 indicadores no Painel e baixe os custos por obra para o Excel."]
+    ],
+    "dicas": [
+      "Use o perfil Engenharia e diretoria em reuniões: tudo fica só para consulta.",
+      "Faça backup antes de trocar de computador: os dados ficam salvos no navegador.",
+      "Na demonstração, Configurações permite restaurar os dados fictícios a qualquer momento."
+    ],
+    "precisa": "Navegador atualizado, no computador ou no celular. Os dados ficam salvos no navegador; o backup leva tudo para outro aparelho."
+  },
+  "workflow": {
+    "subtitulo": "Da leitura do horímetro ao indicador da diretoria: o que o gestor faz e o que o painel calcula sozinho.",
+    "raias": ["Obra e diretoria", "Gestor de manutenção", "Painel"],
+    "nos": [
+      {"id": "e1", "raia": 0, "col": 3, "tipo": "acao", "texto": "Obra comunica uma falha"},
+      {"id": "e2", "raia": 0, "col": 6, "tipo": "fim", "texto": "Engenharia e diretoria consultam"},
+      {"id": "n1", "raia": 1, "col": 0, "tipo": "inicio", "texto": "Abre o painel no navegador"},
+      {"id": "n2", "raia": 1, "col": 1, "tipo": "acao", "texto": "Registra a leitura do horímetro"},
+      {"id": "n4", "raia": 1, "col": 3, "tipo": "acao", "texto": "Abre a OS preventiva ou corretiva"},
+      {"id": "n5", "raia": 1, "col": 4, "tipo": "acao", "texto": "Conclui a OS com peças, horas e terceiro"},
+      {"id": "p1", "raia": 2, "col": 1, "tipo": "dado", "texto": "Horas trabalhadas de cada equipamento"},
+      {"id": "p2", "raia": 2, "col": 2, "tipo": "decisao", "texto": "Preventiva perto de vencer?"},
+      {"id": "p3", "raia": 2, "col": 3, "tipo": "alerta", "texto": "Alerta em Precisa de atenção"},
+      {"id": "p4", "raia": 2, "col": 4, "tipo": "auto", "texto": "Custo da OS e horas paradas"},
+      {"id": "p5", "raia": 2, "col": 5, "tipo": "resultado", "texto": "8 indicadores e custos por obra"}
+    ],
+    "arestas": [
+      ["n1", "n2"], ["n2", "p1"], ["p1", "p2"], ["p2", "p3", "sim"], ["p2", "p5", "não", "abaixo"],
+      ["p3", "n4"], ["e1", "n4"], ["n4", "n5"], ["n5", "p4"], ["p4", "p5"], ["p5", "e2"]
+    ]
+  },
+  "demo": {
+    "tour_id": "equipamentos",
+    "passos": [
+      {"titulo": "Bem-vindo ao painel da manutenção", "texto": "Uma construtora fictícia com 35 equipamentos, 270 ordens de serviço e 12 meses de uso. Em um minuto você vê preventiva, ordens de serviço e custos. Use as setas do teclado ou os botões.", "tela": "painel"},
+      {"alvo": "#menu", "titulo": "Tudo em um lugar só", "texto": "Equipamentos, ordens de serviço, plano preventivo, horímetros, custos e o histórico de alterações."},
+      {"alvo": ".kpis", "titulo": "8 indicadores", "texto": "Disponibilidade contra a meta, custo de manutenção, custo por hora, preventivas, MTBF e MTTR. Em vermelho, o que pede ação. Troque o mês no topo para comparar."},
+      {"alvo": ".c4.secao", "titulo": "Precisa de atenção", "texto": "Preventiva vencida, peça que não chegou, falha que se repete e equipamento alugado parado. Clique no código para abrir a ficha."},
+      {"alvo": "#tela .tabela-wrap", "titulo": "Preventiva pelo horímetro", "texto": "Quanto do intervalo cada equipamento já consumiu. O botão Abrir OS preventiva aparece para os vencidos e os que estão perto.", "tela": "preventivas"},
+      {"alvo": "#tela .tabela-wrap", "titulo": "Ordens de serviço com custo", "texto": "Peças, horas de mecânico e terceiro somados na hora, com as horas paradas. Concluir fecha a OS e atualiza os indicadores.", "tela": "ordens"},
+      {"alvo": "#tela .topo", "titulo": "Custos por obra e por equipamento", "texto": "Os últimos 12 meses de manutenção, a locação da frota alugada e o botão para baixar tudo para o Excel.", "tela": "custos"},
+      {"alvo": "!.perfil", "titulo": "Modo só consulta", "texto": "Troque o Perfil para Engenharia e diretoria: tudo fica visível, e os botões de edição somem."},
+      {"titulo": "Agora é com você", "texto": "Abra a OS preventiva de um equipamento vencido, conclua com peças e horas e veja o Painel mudar. O tour fica no botão Ver tour.", "tela": "painel", "fim": "Começar"}
+    ]
+  }
+}
