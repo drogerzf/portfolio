@@ -310,3 +310,8 @@ dialog.visor{width:min(1280px,calc(100% - 16px))}
 .telas .prancha img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
 .vitrine.frl{border-top:4px solid #1f9d55}
 .vitrine .mini.foto img.topo-esq{object-position:top left}
+/* v2.5: projetos em coautoria */
+.vitrine.cot{border-top:4px solid #7a4fbf}
+.obra-k .chip{background:var(--surface);border:1px solid var(--ring);color:var(--ink)}
+.obra-k .chip span{color:var(--ink2)}
+.obra-k .chip b{color:var(--ink)}
