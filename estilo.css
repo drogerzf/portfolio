@@ -341,3 +341,8 @@ dialog.visor{width:min(1280px,calc(100% - 16px))}
 .mail .cab{border-bottom:1px solid var(--line);padding-bottom:10px;color:var(--ink);font-size:14.5px}.mail p{color:var(--ink);font-size:15px}.mail .vazio{color:var(--ink2)}
 .mail .anexo{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px dashed var(--ring);border-radius:10px;font-size:14px}.mail .anexo svg{width:18px;height:18px;flex:none;margin-top:2px}
 @media(max-width:600px){.t-sim{font-size:13px}.t-sim th,.t-sim td{padding:6px 4px}}
+.nos.n7{grid-template-columns:repeat(7,1fr)}@media(max-width:1000px){.nos.n7{grid-template-columns:repeat(2,1fr)}.nos.n7 .no::after{display:none}}@media(max-width:760px){.nos.n7{grid-template-columns:1fr}}
+.cen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.cen .btn{font-size:13.5px;padding:7px 12px}.cen .btn[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}
+.emc{margin:0;padding:14px 16px;border-left:4px solid var(--ring);background:var(--page);border-radius:8px;color:var(--ink);font-size:15px}
+.tag-cl{display:inline-block;font:700 12px var(--fb);letter-spacing:.04em;padding:4px 10px;border-radius:99px;background:var(--blue-soft);color:var(--blue);margin-right:8px}.tag-cl.risco{background:rgba(196,47,48,.12);color:#c42f30}
+.lista-g{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}.lista-g li{margin:5px 0}
