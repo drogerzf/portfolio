@@ -348,3 +348,9 @@ dialog.visor{width:min(1280px,calc(100% - 16px))}
 .lista-g{margin:0;padding-left:18px;color:var(--ink2);font-size:15px}.lista-g li{margin:5px 0}
 .funil{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.funil span{font:600 12px var(--fb);padding:6px 10px;border-radius:8px;background:var(--blue-soft);color:var(--blue)}.funil span:not(:last-child)::after{content:" →";color:var(--ink3)}
 .feat h3 code,.mail code,.lista-g code{font-size:.92em;background:var(--line);padding:1px 6px;border-radius:5px}
+/* v2.8 triagem e SLA */
+.slab{display:block;font:600 13px var(--fb);color:var(--ink2);margin:10px 0 6px}.slin{width:100%;max-width:260px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--ink);font:500 15px var(--fb)}
+.slnum{margin:0 0 10px;color:var(--ink2)}.slnum b{font:800 44px/1 var(--fh,var(--fb));color:var(--ink)}
+.tag-cl.sl-ok{background:var(--good-soft);color:var(--good)}.tag-cl.sl-at{background:var(--warn-soft);color:var(--warn)}.tag-cl.sl-cr{background:rgba(196,47,48,.12);color:#c42f30}
+.funil.sla span:not(:last-child)::after{content:""}.funil.sla{margin-top:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;font-size:14.5px}.kv dt{color:var(--ink2)}.kv dd{margin:0}

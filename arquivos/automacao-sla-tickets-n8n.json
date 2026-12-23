@@ -1,0 +1,490 @@
+{
+  "name": "SLA das demandas manuais (v2)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "26afe170-8fea-5cc7-90a3-32e9f5913901",
+      "name": "DiasUteis8h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_DA_SUA_PLANILHA"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Feriados"
+        },
+        "options": {}
+      },
+      "id": "6767890d-e268-5d8c-ba3c-388eb1e956bb",
+      "name": "LerFeriados",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_DA_SUA_PLANILHA"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Tickets"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "acao_manual"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "59e7cbf6-bdd8-5dba-9244-4d7504c9a844",
+      "name": "LerTicketsManuais",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "id": {
+          "__rl": true,
+          "value": "={{ $json.id_card }}",
+          "mode": "id"
+        },
+        "additionalFields": {}
+      },
+      "id": "4e3800b8-eb7e-56da-9226-b189b2aea00a",
+      "name": "BuscarCard",
+      "type": "n8n-nodes-base.trello",
+      "typeVersion": 1,
+      "position": [
+        896,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Faixas definidas para o Projeto 5, em dias úteis desde a abertura do ticket\nconst LIMITE_OK = 5;\nconst LIMITE_ATENCAO = 7; // de 8 em diante é Crítico\n// Lista para onde o fluxo principal move os cards respondidos.\n// O analista move o card para ela (ou arquiva) quando termina o caso.\nconst LISTA_CONCLUIDOS = 'ID_LISTA_RESPONDIDOS';\nconst FUSO = 'America/Sao_Paulo';\n\nconst feriados = new Set(\n  $('LerFeriados').all().map((i) => String(i.json.data ?? '').trim()).filter(Boolean),\n);\n\n// O dia da abertura não conta; fins de semana e feriados também não\nfunction diasUteis(inicio, fim) {\n  let dias = 0;\n  let dia = inicio.startOf('day').plus({ days: 1 });\n  while (dia <= fim.startOf('day')) {\n    if (dia.weekday <= 5 && !feriados.has(dia.toISODate())) dias++;\n    dia = dia.plus({ days: 1 });\n  }\n  return dias;\n}\n\nconst agora = $now.setZone(FUSO);\nconst cards = $input.all();\n\nreturn $('LerTicketsManuais').all().map((ticket, i) => {\n  const t = ticket.json;\n  const card = cards[i]?.json ?? {};\n  const concluido = card.idList === LISTA_CONCLUIDOS || card.closed === true;\n  const fim = concluido && card.dateLastActivity\n    ? DateTime.fromISO(card.dateLastActivity).setZone(FUSO)\n    : agora;\n\n  const abertura = DateTime.fromFormat(String(t.criado_em), 'yyyy-MM-dd HH:mm', { zone: FUSO });\n  const dias = abertura.isValid ? diasUteis(abertura, fim) : null;\n  const situacao = dias === null ? 'Data inválida'\n    : dias <= LIMITE_OK ? 'OK'\n    : dias <= LIMITE_ATENCAO ? 'Atenção'\n    : 'Crítico';\n\n  return {\n    json: {\n      id_card: t.id_card,\n      protocolo: t.protocolo,\n      empresa: t.empresa,\n      plano: t.plano,\n      assunto: t.assunto,\n      equipe: t.equipe,\n      prioridade: t.prioridade,\n      complexidade: t.complexidade,\n      link_card: t.link_card,\n      motivo_rejeicao: t.motivo_rejeicao,\n      resumo_ia: t.resumo_ia,\n      proximos_passos: t.proximos_passos,\n      status: concluido ? 'concluido' : 'acao_manual',\n      concluido_em: concluido ? fim.toFormat('yyyy-MM-dd HH:mm') : '',\n      dias_uteis: dias === null ? '' : String(dias),\n      situacao_sla: situacao,\n      sla_verificado_em: agora.toFormat('yyyy-MM-dd HH:mm'),\n    },\n    pairedItem: { item: i },\n  };\n});"
+      },
+      "id": "432165f8-3aa7-5433-81ef-14fe0f941b08",
+      "name": "CalcularSLA",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_DA_SUA_PLANILHA"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Tickets"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_card": "={{ $json.id_card }}",
+            "status": "={{ $json.status }}",
+            "concluido_em": "={{ $json.concluido_em }}",
+            "dias_uteis": "={{ $json.dias_uteis }}",
+            "situacao_sla": "={{ $json.situacao_sla }}",
+            "sla_verificado_em": "={{ $json.sla_verificado_em }}"
+          },
+          "matchingColumns": [
+            "id_card"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true,
+          "schema": [
+            {
+              "id": "id_card",
+              "displayName": "id_card",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "concluido_em",
+              "displayName": "concluido_em",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dias_uteis",
+              "displayName": "dias_uteis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "situacao_sla",
+              "displayName": "situacao_sla",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sla_verificado_em",
+              "displayName": "sla_verificado_em",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "ad637e68-7374-578c-9d28-bdc42aee0ae9",
+      "name": "GravarSLA",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1344,
+        -96
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "content": "## SLA das demandas manuais\nTodo dia útil às 8h, confere os tickets com status acao_manual e conta os dias úteis desde a abertura.\n\n**OK** até 5, **Atenção** de 6 a 7, **Crítico** a partir de 8. É conta de datas, por isso não usa IA. Os feriados ficam na aba Feriados.",
+        "width": 832,
+        "height": 224,
+        "color": 4
+      },
+      "id": "dd76f58d-3f56-5e90-8223-70d9521dc6cf",
+      "name": "Nota geral",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        -352
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Quando um ticket termina\nO analista move o card para a lista dos respondidos ou o arquiva. Na execução seguinte, o ticket vira concluido e sai da contagem.",
+        "width": 448,
+        "height": 224,
+        "color": 7
+      },
+      "id": "acaecc7a-26d0-59ab-ba45-3f183625c950",
+      "name": "Nota conclusão",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        832,
+        -352
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "ID_DA_SUA_PLANILHA"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Equipes"
+        },
+        "options": {}
+      },
+      "id": "867b0373-e38b-5db1-97b6-8b61ef94a0bc",
+      "name": "LerEquipes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Monta um e-mail por área (chamados da área, com cópia para o gerente)\n// e um por gerente (todos os chamados das áreas que ele acompanha).\n// Os destinatários ficam na aba Equipes da planilha.\nconst ORDEM_SLA = ['Data inválida', 'Crítico', 'Atenção', 'OK'];\nconst ORDEM_PRIORIDADE = ['critica', 'alta', 'media', 'baixa'];\nconst COR_SLA = { 'Crítico': '#b3261e', 'Atenção': '#8a5a00', 'OK': '#0f5c56', 'Data inválida': '#5d716c' };\nconst ACENTOS = { critica: 'crítica', media: 'média' };\n\nconst texto = (v) => String(v ?? '').trim();\nconst limpar = (v) => texto(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\"/g, '&quot;');\nconst comAcento = (v) => limpar(ACENTOS[v] ?? v);\nconst plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;\nconst contar = (lista, situacao) => lista.filter((t) => t.situacao_sla === situacao).length;\n\nconst equipes = $('LerEquipes').all().map((i) => i.json)\n  .filter((e) => texto(e.equipe))\n  .map((e) => ({\n    chave: texto(e.equipe).toLowerCase(),\n    nome: texto(e.nome) || texto(e.equipe),\n    staff: texto(e.email_staff),\n    gerencia: texto(e.email_gerencia),\n  }));\nconst gerentes = [...new Set(equipes.map((e) => e.gerencia.toLowerCase()).filter(Boolean))];\nif (!gerentes.length) {\n  throw new Error('A aba Equipes está vazia ou sem email_gerencia. Preencha para enviar os e-mails.');\n}\n\nconst abertos = $input.all().map((i) => i.json)\n  .filter((t) => t.status === 'acao_manual')\n  .map((t) => ({ ...t, area: equipes.find((e) => e.chave === texto(t.equipe).toLowerCase()) }))\n  .sort((a, b) => ORDEM_SLA.indexOf(a.situacao_sla) - ORDEM_SLA.indexOf(b.situacao_sla)\n    || Number(b.dias_uteis) - Number(a.dias_uteis)\n    || ORDEM_PRIORIDADE.indexOf(a.prioridade) - ORDEM_PRIORIDADE.indexOf(b.prioridade));\n\nconst selo = (s) => `<span style=\"display:inline-block;padding:3px 10px;border-radius:10px;background:${COR_SLA[s] ?? '#5d716c'};color:#ffffff;font-size:12px;font-weight:bold;white-space:nowrap;\">${limpar(s)}</span>`;\nconst titulo = (t) => {\n  const link = texto(t.link_card);\n  return link.startsWith('https://')\n    ? `<a href=\"${limpar(link)}\" style=\"color:#0f5c56;font-weight:bold;\">${limpar(t.assunto)}</a>`\n    : `<b>${limpar(t.assunto)}</b>`;\n};\nconst prazo = (t) => (t.dias_uteis === '' ? 'data de abertura inválida' : plural(Number(t.dias_uteis), 'dia útil', 'dias úteis'));\nconst resumoSla = (lista) => ['Crítico', 'Atenção', 'OK', 'Data inválida']\n  .filter((s) => contar(lista, s))\n  .map((s) => `${selo(s)} <b>${contar(lista, s)}</b>`).join(' &nbsp; ');\n\nconst pagina = (rotulo, cabecalho, lista, corpo) => `<div style=\"max-width:680px;margin:0 auto;font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#1b3835;text-align:left;\">\n<div style=\"padding:18px 20px;background:#0b2f2d;border-bottom:4px solid #f2b84b;color:#ffffff;\">\n<div style=\"font-size:13px;color:#c9dcd8;\">${limpar(rotulo)}</div>\n<div style=\"font-size:20px;font-weight:bold;line-height:1.3;\">${cabecalho}</div></div>\n<div style=\"margin:16px 0;\">${resumoSla(lista)}</div>\n${corpo}\n<div style=\"margin-top:20px;color:#5d716c;font-size:13px;\">Prazo em dias úteis desde a abertura: OK até 5, Atenção de 6 a 7, Crítico a partir de 8. Ao terminar um caso, mova o card para a lista dos respondidos ou arquive-o.</div></div>`;\n\n// E-mail da área: cada chamado com o que o analista precisa para agir\nconst ficha = (t) => {\n  const bloco = (nome, valor) => (texto(valor)\n    ? `<div style=\"margin-top:8px;\"><span style=\"color:#5d716c;\">${nome}</span><br>${limpar(valor).replace(/\\r?\\n/g, '<br>')}</div>` : '');\n  return `<div style=\"margin:0 0 14px;padding:14px 16px;border:1px solid #d5dfdc;border-left:4px solid ${COR_SLA[t.situacao_sla] ?? '#5d716c'};\">\n<div>${selo(t.situacao_sla)} <span style=\"color:#5d716c;\">${limpar(t.protocolo)} · ${prazo(t)}</span></div>\n<div style=\"margin-top:6px;font-size:16px;\">${titulo(t)}</div>\n<div>${limpar(t.empresa)} (${limpar(t.plano)}) · prioridade ${comAcento(t.prioridade)} · complexidade ${comAcento(t.complexidade)}</div>\n${bloco('Resumo', t.resumo_ia)}${bloco('Próximos passos sugeridos', t.proximos_passos)}${bloco('Por que a resposta automática foi rejeitada', t.motivo_rejeicao)}</div>`;\n};\n\n// E-mail da gerência: visão geral, com os chamados agrupados por área\nconst tabela = (lista) => {\n  const th = 'padding:8px;text-align:left;font-size:12px;color:#5d716c;border-bottom:2px solid #d5dfdc;';\n  const td = 'padding:8px;border-bottom:1px solid #e4ebe9;vertical-align:top;';\n  return `<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"border-collapse:collapse;font-size:14px;\">\n<tr><th width=\"24%\" style=\"${th}\">Prazo</th><th width=\"36%\" style=\"${th}\">Chamado</th><th width=\"24%\" style=\"${th}\">Cliente</th><th width=\"16%\" style=\"${th}\">Prioridade</th></tr>\n${lista.map((t) => `<tr><td style=\"${td}\">${selo(t.situacao_sla)}<br>${prazo(t)}</td><td style=\"${td}\">${titulo(t)}<br><span style=\"color:#5d716c;\">${limpar(t.protocolo)}</span></td><td style=\"${td}\">${limpar(t.empresa)}<br><span style=\"color:#5d716c;\">${limpar(t.plano)}</span></td><td style=\"${td}\">${comAcento(t.prioridade)}</td></tr>`).join('')}</table>`;\n};\n\nconst emails = [];\nconst assuntoSla = (lista) => {\n  const criticos = contar(lista, 'Crítico');\n  return `${plural(lista.length, 'chamado em aberto', 'chamados em aberto')}${criticos ? `, ${plural(criticos, 'crítico', 'críticos')}` : ''}`;\n};\n\nfor (const e of equipes) {\n  const lista = abertos.filter((t) => t.area === e);\n  if (!lista.length || !e.staff) continue;\n  emails.push({\n    tipo: 'area', para: e.staff, copia: e.gerencia, chamados: lista.length,\n    assunto: `[${e.nome}] ${assuntoSla(lista)}`,\n    html: pagina(e.nome, plural(lista.length, 'chamado em aberto', 'chamados em aberto'), lista, lista.map(ficha).join('')),\n  });\n}\n\nfor (const g of gerentes) {\n  // Chamado de área sem cadastro vai para todos os gerentes, para não se perder\n  const lista = abertos.filter((t) => !t.area?.gerencia || t.area.gerencia.toLowerCase() === g);\n  if (!lista.length) continue;\n  const grupos = new Map();\n  for (const t of lista) {\n    const nome = t.area?.nome ?? (texto(t.equipe) || 'Sem área');\n    if (!grupos.has(nome)) grupos.set(nome, []);\n    grupos.get(nome).push(t);\n  }\n  const corpo = [...grupos].map(([nome, itens]) => {\n    const aviso = itens[0].area?.staff ? '' : '<div style=\"margin-bottom:6px;color:#b3261e;\">Sem e-mail da área na aba Equipes. Só a gerência recebeu estes chamados.</div>';\n    return `<div style=\"margin:22px 0 6px;font-size:16px;font-weight:bold;color:#0b2f2d;\">${limpar(nome)} (${itens.length})</div>${aviso}${tabela(itens)}`;\n  }).join('');\n  emails.push({\n    tipo: 'gerencia', para: g, copia: '', chamados: lista.length,\n    assunto: `[Gerência] ${assuntoSla(lista)}`,\n    html: pagina('Gerência', `${plural(lista.length, 'chamado em aberto', 'chamados em aberto')} em ${plural(grupos.size, 'área', 'áreas')}`, lista, corpo),\n  });\n}\n\nreturn emails.map((json) => ({ json, pairedItem: { item: 0 } }));"
+      },
+      "id": "2e846989-c299-56cc-b383-72a057f2817f",
+      "name": "MontarEmails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "93258354-55bd-5f85-9c49-cb8b8d5e7551",
+              "leftValue": "={{ $json.tipo }}",
+              "rightValue": "area",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "70796125-d33d-5190-9e9c-3fc1bee1ea92",
+      "name": "ÁreaOuGerência",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1568,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.para }}",
+        "subject": "={{ $json.assunto }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "SaaSPro - Demandas",
+          "ccList": "={{ $json.copia }}"
+        }
+      },
+      "id": "975cf4f9-2afe-5f0f-8e49-daca41059237",
+      "name": "EnviarParaÁrea",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1792,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.para }}",
+        "subject": "={{ $json.assunto }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "SaaSPro - Demandas"
+        }
+      },
+      "id": "40a6385b-4be3-5e4b-8e36-3892d3f12c91",
+      "name": "EnviarParaGerência",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1792,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Quem recebe o quê\n**Área:** só os chamados em aberto dela, com cópia para o gerente.\n**Gerência:** todos os chamados, agrupados por área.\n\nOs endereços ficam na aba Equipes da planilha. Para trocar um responsável, edite a planilha, não o workflow.",
+        "width": 656,
+        "height": 224,
+        "color": 5
+      },
+      "id": "f6b723c9-3ddc-5f33-a620-770c402d4582",
+      "name": "Nota e-mails",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1312,
+        -352
+      ]
+    }
+  ],
+  "connections": {
+    "DiasUteis8h": {
+      "main": [
+        [
+          {
+            "node": "LerFeriados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LerFeriados": {
+      "main": [
+        [
+          {
+            "node": "LerEquipes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LerTicketsManuais": {
+      "main": [
+        [
+          {
+            "node": "BuscarCard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BuscarCard": {
+      "main": [
+        [
+          {
+            "node": "CalcularSLA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CalcularSLA": {
+      "main": [
+        [
+          {
+            "node": "GravarSLA",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "MontarEmails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LerEquipes": {
+      "main": [
+        [
+          {
+            "node": "LerTicketsManuais",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MontarEmails": {
+      "main": [
+        [
+          {
+            "node": "ÁreaOuGerência",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ÁreaOuGerência": {
+      "main": [
+        [
+          {
+            "node": "EnviarParaÁrea",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "EnviarParaGerência",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Sao_Paulo"
+  },
+  "active": false,
+  "pinData": {}
+}
