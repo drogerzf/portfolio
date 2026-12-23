@@ -354,3 +354,4 @@ dialog.visor{width:min(1280px,calc(100% - 16px))}
 .tag-cl.sl-ok{background:var(--good-soft);color:var(--good)}.tag-cl.sl-at{background:var(--warn-soft);color:var(--warn)}.tag-cl.sl-cr{background:rgba(196,47,48,.12);color:#c42f30}
 .funil.sla span:not(:last-child)::after{content:""}.funil.sla{margin-top:14px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;font-size:14.5px}.kv dt{color:var(--ink2)}.kv dd{margin:0}
+.hero .lead.ajudo{margin-top:14px}.hero .lead.ajudo b{color:#fff;font-weight:600}
