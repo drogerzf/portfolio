@@ -1,0 +1,154 @@
+{
+  "name": "Monitor de erros dos fluxos (v2)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d9c685bc-eba1-421d-a5f5-d7b6ff0a5e44",
+      "name": "ErroGerado"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a2972913-6fcf-557d-aa18-587f0e9eb13b",
+              "name": "aviso",
+              "value": "=❗ *ERRO NO N8N*\n\n*Fluxo:* {{ $json.workflow.name }}\n*Nó com erro:* {{ $json.execution?.lastNodeExecuted ?? 'Gatilho (o fluxo nem começou)' }}\n*Quando:* {{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy HH:mm') }}\n*Erro:* {{ ($json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'sem mensagem').slice(0, 500) }}\n{{ $json.execution?.url ? '*Abrir execução:* ' + $json.execution.url : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "5523219a-e470-5da9-ab04-dbc276ae34bb",
+              "name": "fluxo",
+              "value": "={{ $json.workflow.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c78ae185-59bc-5320-944f-128588c0df2c",
+      "name": "MontarAviso"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "ID_DO_CANAL_SLACK",
+          "mode": "id"
+        },
+        "text": "={{ $json.aviso }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "5748cd09-586c-463b-b910-81504e23ee05",
+      "name": "EnviarErro",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "responsavel@exemplo.com.br",
+        "toEmail": "responsavel@exemplo.com.br",
+        "subject": "=Erro no n8n: {{ $('MontarAviso').first().json.fluxo }}",
+        "emailFormat": "text",
+        "text": "={{ $('MontarAviso').first().json.aviso }}\n\nEste aviso veio por e-mail porque o Slack também falhou.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        672,
+        112
+      ],
+      "id": "7a6a2d66-eabc-5092-90da-88357b478e0d",
+      "name": "EmailReserva",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "content": "## Alarme de todos os fluxos\nEm cada fluxo: **Settings > Error workflow > este fluxo**. Os dois precisam estar publicados.\n\nSe o Slack for o problema, o aviso sai por e-mail. Execução manual não dispara o alarme.",
+        "width": 700,
+        "height": 220,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        -260
+      ],
+      "id": "2c3d6240-e254-5b91-8e2a-404b17b2ee73",
+      "name": "Nota: alarme"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "ErroGerado": {
+      "main": [
+        [
+          {
+            "node": "MontarAviso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MontarAviso": {
+      "main": [
+        [
+          {
+            "node": "EnviarErro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EnviarErro": {
+      "main": [
+        [],
+        [
+          {
+            "node": "EmailReserva",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timezone": "America/Sao_Paulo"
+  }
+}
